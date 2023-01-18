@@ -1,0 +1,49 @@
+.container-fluid .hello{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px;
+    background-color: #B2BEB5; 
+}
+.container-fluid .title {
+    font-size: 25px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.myButton {
+    height: 50px;
+    width: 20%;
+    margin-top: 25px;
+    margin-left: 40%;
+    margin-right: 40%;
+    background-color: #005477;
+    color: white;
+    border: transparent;
+}
+.modal-input-box {
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.modal-input-box .details {
+    margin-bottom: 2px;
+    font-size: 15px;
+    font-weight: 700;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+}
+.modal-title {
+    font-size: 25px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.modal-header .button {
+    margin-top: 0;
+    position: absolute;
+}

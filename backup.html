@@ -1,0 +1,79 @@
+<html>
+
+<head>
+    <title>D-plan</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.1/jquery.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+    <link href="css/style.css" rel="stylesheet">
+</head>
+
+<body>
+    <div class="container-fluid">
+        <div class="title">Welcome to D-plan!</div>
+    </div>
+    <a class="" href="#" data-toggle="modal" data-target="#registerForm"><span class="fa-sharp fa-solid fa-right-to-bracket"></span>Don't have an account?</a>
+</body>
+
+<!--Register form-->
+<div class="modal fade" id="registerForm" tabindex="-1" role="dialog">
+    <div class="modal-dialog modal-dialog-scrollable" role="document">
+      <div class="modal-content">
+        <div class="modal-header">
+            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                <span aria-hidden="true">&times;</span>
+                </button>
+            <div class="modal-title">Register Now!</div>
+        </div>
+        <div class="modal-body">
+          <div class="modal-input-box">
+            <div class="col">
+                <div class="row">
+                    <span class="details">Username</span>
+                </div>
+                <div class="row">
+                    <input type="text" id="registerUsername" placeholder="Enter your username" size="50">
+                </div>
+            </div>
+          </div>
+          <div class="modal-input-box">
+            <div class="col">
+                <div class="row">
+                    <span class="details">Email</span>
+                </div>
+                <div class="row">
+                    <input type="email" id="registerEmail" placeholder="Enter your email address" size="50">
+                </div>
+            </div>
+          </div>
+          <div class="modal-input-box">
+            <div class="col">
+                <div class="row">
+                    <span class="details">Password</span>
+                </div>
+                <div class="row">
+                    <input type="password" id="registerPassword" placeholder="Enter your password" size="50">
+                </div>
+            </div>
+          </div>
+          <div class="modal-input-box">
+            <div class="col">
+                <div class="row">
+                    <span class="details">Confirm Password</span>
+                </div>
+                <div class="row">
+                    <input type="password" id="registerConfirmPassword" placeholder="Re-enter your password" size="50">
+                </div>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-warning" data-dismiss="modal">Cancel</button>
+          <button type="myButton" class="btn btn-warning" onclick="register()">Register</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</html>

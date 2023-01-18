@@ -1,0 +1,71 @@
+.landing {
+    background-image: url('../images/landing_page.png');
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+
+.container-fluid {
+    padding: 30px; 
+}
+.container-fluid .title {
+    color: white;
+    margin-top: 1%;
+    margin-left: 10%;
+    font-size: 25px;
+    font-weight: 700;
+}
+.text {
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 14%;
+    font-size: 50px;
+    font-weight: 700;
+}
+.center-button {
+    position: absolute;
+    font-size: 35px;
+    height: 50px;
+    margin-top: 80px;
+    background-color: #005477;
+    color: white;
+    left: 50%;
+    -ms-transform: translate(-50%, -50%);
+     transform: translate(-50%, -50%);
+}
+.modal-input-box {
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.modal-input-box .details {
+    margin-bottom: 2px;
+    font-size: 15px;
+    font-weight: 700;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+}
+.modal-title {
+    font-size: 25px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.modal-header .button {
+    margin-top: 0;
+    position: absolute;
+}
+.links {
+    margin-top: 15px;
+    font-size: 15px;
+}
+.modal-footer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
