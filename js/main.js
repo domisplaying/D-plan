@@ -24,7 +24,7 @@ function setNavBar() {
               <a class="nav-link" href="#">Connect</a>\
             </li>\
           </ul>\
-          <a class="navbar-text" href="#" data-toggle="modal" data-target="#profile">' + response.Items[0].username + '</a>\
+          <a class="nav-link" href="#" data-toggle="modal" data-target="#profile">' + response.Items[0].username + '</a>\
         </div>\
       </nav>'
     }
