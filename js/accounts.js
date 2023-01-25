@@ -114,6 +114,7 @@ function deleteProfile() {
     request.onload = function() {
         response = JSON.parse(request.responseText); 
         if (response.message == "User has been deleted successfully!") {
+            sessionStorage.removeItem("account_details");
             window.location = "index.html"
         } else {
             alert('Error. Unable to delete Account.');
@@ -121,4 +122,9 @@ function deleteProfile() {
     }
 
     request.send();
+}
+
+function logout() {
+    sessionStorage.removeItem("account_details");
+    window.location = "index.html"
 }
