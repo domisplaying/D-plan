@@ -1,5 +1,4 @@
 <html>
-
 <head>
     <title>D-plan</title>
     <meta charset="utf-8">
@@ -19,29 +18,8 @@
     <script src="js/accounts.js"></script>
     <script src="js/main.js"></script>
 </head>
-
-<body onload="">
+<body onload="setNavBar(); getProfile();">
     <div id="navbar">
-        <nav class="navbar navbar-expand-lg navbar-light bg-light">
-            <button class="btn btn-secondary btn-sm dropdown-toggle" type="button" data-toggle="dropdown"
-                aria-haspopup="true" aria-expanded="false">My Projects</button>
-            <div class="dropdown-menu"></div>
-            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarText"
-                aria-controls="navbarText" aria-expanded="false" aria-label="Toggle navigation">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse" id="navbarText">
-                <ul class="navbar-nav mr-auto">
-                    <li class="nav-item active">
-                        <a class="nav-link" href="#">Home <span class="sr-only">(current)</span></a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="#">Connect</a>
-                    </li>
-                </ul>
-                <a class="nav-link" href="#" data-toggle="modal" data-target="#profile">Dominic25</a>
-            </div>
-        </nav>
     </div>
 </body>
 
@@ -52,10 +30,10 @@
     <div class="modal-dialog modal-dialog-scrollable" role="document">
         <div class="modal-content">
             <div class="modal-header">
+                <div class="modal-title">Account Details</div>
                 <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                     <span aria-hidden="true">&times;</span>
                 </button>
-                <div class="modal-title">Register Now!</div>
             </div>
             <div class="modal-body">
                 <div class="modal-input-box">
@@ -63,8 +41,7 @@
                         <div class="row">
                             <span class="details">Username</span>
                         </div>
-                        <div class="row">
-                            <input type="text" id="registerUsername" placeholder="Enter your username" size="50">
+                        <div class="row" id="profileUsername">
                         </div>
                     </div>
                 </div>
@@ -74,7 +51,7 @@
                             <span class="details">Email</span>
                         </div>
                         <div class="row">
-                            <input type="email" id="registerEmail" placeholder="Enter your email address" size="50">
+                            <input type="email" id="profileEmail" placeholder="Enter your email address" size="50">
                         </div>
                     </div>
                 </div>
@@ -84,7 +61,7 @@
                             <span class="details">Password</span>
                         </div>
                         <div class="row">
-                            <input type="password" id="registerPassword" placeholder="Enter your password" size="50">
+                            <input type="password" id="profilePassword" placeholder="Enter your password" size="50">
                         </div>
                     </div>
                 </div>
@@ -94,20 +71,16 @@
                             <span class="details">Confirm Password</span>
                         </div>
                         <div class="row">
-                            <input type="password" id="registerConfirmPassword" placeholder="Re-enter your password"
+                            <input type="password" id="profileConfirmPassword" placeholder="Re-enter your password"
                                 size="50">
-                        </div>
-                        <div class="row links">
-                            <a class="nav-link" href="#" data-dismiss="modal" data-toggle="modal"
-                                data-target="#loginForm">Already
-                                have an account? Login here</a>
                         </div>
                     </div>
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-danger" data-dismiss="modal">Cancel</button>
-                <button type="myButton" class="btn btn-success" onclick="registerUser()">Register</button>
+                <button type="button" class="btn btn-danger" data-dismiss="modal">Logout</button>
+                <button type="button" class="btn btn-warning" data-dismiss="modal">Edit Account</button>
+                <button type="myButton" class="btn btn-danger" onclick="deleteUser()">Delete Account</button>
             </div>
         </div>
     </div>

@@ -1,5 +1,3 @@
-const url = "https://hpkd7itphd.execute-api.us-east-1.amazonaws.com"
-
 function registerUser() {
     var response = '';
 
@@ -17,7 +15,7 @@ function registerUser() {
     }
 
     var request = new XMLHttpRequest();
-    request.open("POST", url + "/accounts", true);
+    request.open("POST", url + "accounts", true);
     request.onload = function () {
         response = JSON.parse(request.responseText);
         console.log(response)
@@ -47,12 +45,12 @@ function loginUser() {
     }
 
     var request = new XMLHttpRequest();
-    request.open("POST", url + "/login", true);
+    request.open("POST", url + "login", true);
     request.onload = function () {
         response = JSON.parse(request.responseText);
         if (response.Count == 1 || response.length == 1) {
             if (response.Count == 1) {
-                sessionStorage.setItem("username", jsonData.username)
+                sessionStorage.setItem("account_details", JSON.stringify(response.Items[0]));
             }
             $('#loginForm').modal('hide');
             $("#loginForm").trigger("reset");
@@ -63,4 +61,21 @@ function loginUser() {
         }
     }
     request.send(JSON.stringify(jsonData))
+}
+
+function getProfile() {
+    var account_details = JSON.parse(sessionStorage.getItem("account_details"));
+    document.getElementById("profileEmail").value = account_details.email;
+    document.getElementById("profilePassword").value = account_details.password;
+
+    document.getElementById("profileUsername").innerHTML = '<span class="details">'+ account_details.username + '</span>'
+}
+
+function deleteUser() {
+    var response = '';
+    var username = sessionStorage.getItem("username");
+
+    var request = XMLHttpRequest();
+    request.open("DELETE", url + username, true);
+    request.send();
 }
