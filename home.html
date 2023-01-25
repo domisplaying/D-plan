@@ -17,11 +17,12 @@
     <link href="css/home.css" rel="stylesheet">
     <link href="css/modal.css" rel="stylesheet">
     <script src="js/accounts.js"></script>
+    <script src="js/projects.js"></script>
     <script src="js/main.js"></script>
 </head>
 <body onload="setNavBar(); getProfile();">
     <div id="navbar"></div>
-    <div class="container-fluid" onclick="deleteProfile()">
+    <div class="container-fluid" href="#" data-toggle="modal" data-target="#createProject">
         <div class="box">Create a new Project</div>
       </div>
 </body>
@@ -88,3 +89,52 @@
         </div>
     </div>
 </div>
+
+<!--create project-->
+<div class="modal fade" id="createProject" tabindex="-1" role="dialog">
+    <div class="modal-dialog modal-dialog-scrollable" role="document">
+      <div class="modal-content">
+        <div class="modal-header">
+            <div class="modal-title">New Project</div>
+            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                <span aria-hidden="true">&times;</span>
+            </button>
+        </div>
+        <div class="modal-body">
+          <div class="modal-input-box">
+            <div class="col">
+              <div class="row">
+                <span class="details">Project Name</span>
+              </div>
+              <div class="row">
+                <input type="text" id="createProjectName" placeholder="Project name..." size="50">
+              </div>
+            </div>
+          </div>
+          <div class="modal-input-box">
+            <div class="col">
+              <div class="row">
+                <span class="details">Expected Completion Date</span>
+              </div>
+              <div class="row">
+                <input type="date" id="createProjectECD">
+              </div>
+            </div>
+          </div>
+          <div class="modal-input-box">
+            <div class="col">
+              <div class="row">
+                <span class="details">Description</span>
+              </div>
+              <div class="row">
+                <textarea id="createProjectDescription" rows="4" cols="52"></textarea>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="myButton" class="btn btn-success" onclick="createProject()">Create</button>
+        </div>
+      </div>
+    </div>
+  </div>

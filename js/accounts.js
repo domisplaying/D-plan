@@ -19,9 +19,6 @@ function registerUser() {
     request.open("POST", url + "accounts", true);
     request.onload = function () {
         response = JSON.parse(request.responseText);
-        console.log(response)
-        console.log(response.message);
-        console.log(typeof(response.message));
         if (response.message == "Account registered successfully") {
             $('#registerForm').modal('hide');
             $("#registerForm").trigger("reset");
