@@ -1,0 +1,22 @@
+.container-fluid {
+    padding: 30px; 
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.box {
+    border-radius: 20px;
+    color: black;
+    border: 3px solid blueviolet;
+    padding: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 5px;
+    font-size: 25px;
+    font-weight: 600;
+}
+.box:hover {
+    background-color: blueviolet;
+    color: black;
+}

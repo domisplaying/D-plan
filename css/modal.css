@@ -1,27 +1,3 @@
-.container-fluid .hello{
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 30px;
-    background-color: #B2BEB5; 
-}
-.container-fluid .title {
-    font-size: 25px;
-    font-weight: 700;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-.myButton {
-    height: 50px;
-    width: 20%;
-    margin-top: 25px;
-    margin-left: 40%;
-    margin-right: 40%;
-    background-color: #005477;
-    color: white;
-    border: transparent;
-}
 .modal-input-box {
     margin-bottom: 20px;
     display: flex;
@@ -46,4 +22,13 @@
 .modal-header .button {
     margin-top: 0;
     position: absolute;
+}
+.links {
+    margin-top: 15px;
+    font-size: 15px;
+}
+.modal-footer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
