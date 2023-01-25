@@ -5,6 +5,7 @@ function registerUser() {
     jsonData.username = document.getElementById("registerUsername").value;
     jsonData.email = document.getElementById("registerEmail").value;
     jsonData.password = document.getElementById("registerPassword").value;
+    jsonData.profile_picture = "Link"
 
     if (jsonData.username == '' || jsonData.email == '' || jsonData.password == '') {
         alert("Fill in all the fields"); return;
@@ -69,6 +70,36 @@ function getProfile() {
     document.getElementById("profilePassword").value = account_details.password;
 
     document.getElementById("profileUsername").innerHTML = '<span class="details">'+ account_details.username + '</span>'
+}
+
+function updateProfile() {
+    var account_details = JSON.parse(sessionStorage.getItem("account_details"));
+    var response = "";
+
+    var jsonData = new Object();
+    jsonData.username = account_details.username
+    jsonData.email = document.getElementById("profileEmail").value
+    jsonData.password = document.getElementById("profilePassword").value
+    jsonData.profile_picture = account_details.profile_picture
+
+    if (jsonData.email == "" || jsonData.password == '' || document.getElementById("profileConfirmPassword").value == '') {
+        alert("All fields are required!"); return;
+    }
+
+    var request = new XMLHttpRequest();
+
+    request.open("PUT", url + "accounts", true)
+
+    request.onload = function() {
+        response = JSON.parse(request.responseText); 
+        if (response.message == "User has been updated successfully") {
+            alert("User has been updated successfully")
+        } else {
+            alert('Error. Unable to update profile.');
+        }
+    };
+
+    request.send(JSON.stringify(jsonData));
 }
 
 function deleteUser() {
