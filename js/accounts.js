@@ -102,11 +102,23 @@ function updateProfile() {
     request.send(JSON.stringify(jsonData));
 }
 
-function deleteUser() {
+function deleteProfile() {
+    var account_details = JSON.parse(sessionStorage.getItem("account_details"));
+    var username = account_details.username
+    console.log(username)
     var response = '';
-    var username = sessionStorage.getItem("username");
 
-    var request = XMLHttpRequest();
-    request.open("DELETE", url + username, true);
+    var request = new XMLHttpRequest();
+    request.open("DELETE", url + "accounts/" +  username, true);
+
+    request.onload = function() {
+        response = JSON.parse(request.responseText); 
+        if (response.message == "User has been deleted successfully!") {
+            window.location = "index.html"
+        } else {
+            alert('Error. Unable to delete Account.');
+        }
+    }
+
     request.send();
 }
