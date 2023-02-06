@@ -21,6 +21,7 @@
   <link href="css/modal.css" rel="stylesheet">
   <script src="js/accounts.js"></script>
   <script src="js/projects.js"></script>
+  <script src="js/tasks.js"></script>
   <script src="js/main.js"></script>
 </head>
 
@@ -160,11 +161,7 @@
 <div class="modal" id="showProject" tabindex="-1" role="dialog">
   <div class="modal-dialog dialogueFullscreen" role="document">
     <div class="modal-content contentFullscreen">
-      <div class="modal-header">
-        <div class="modal-projectName w-100">Project Name</div>
-        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-          <span aria-hidden="true">&times;</span>
-        </button>
+      <div class="modal-header" id="showProjectHeader">
       </div>
       <div class="modal-body">
         <div class="sideButton" href="#" data-toggle="modal" data-target="#createProject">

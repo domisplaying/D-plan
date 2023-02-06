@@ -108,4 +108,12 @@ function displayProjects(projects) {
 
 function showProjectDetails(i) {
     console.log(myProjects[i]);
+    project = myProjects[i];
+    console.log(project.id);
+    getProjectTasks(project.id);
+
+    document.getElementById("showProjectHeader").innerHTML = '<div class="modal-projectName w-100">' + project.project_name + '</div>\
+    <button type="button" class="close" data-dismiss="modal" aria-label="Close">\
+      <span aria-hidden="true">&times;</span>\
+    </button>'
 }
