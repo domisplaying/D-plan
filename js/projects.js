@@ -69,7 +69,7 @@ function displayProjects(projects) {
 
         //if (completion_date != "") {
             var cell = '<swiper-slide>\
-            <div class="card" style="width: 500px;">\
+            <div class="card" style="width: 300px; height: 450px">\
               <div class="card-body">\
                 <div class="card-title">' + project_name + '</div>\
                 <p class="card-text wrap-it">Description: ' + description + '</p>\
