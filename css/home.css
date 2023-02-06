@@ -34,3 +34,32 @@ hr.new5 {
     border-radius: 5px;
     width: 1075px;
 }
+.mySwiper {
+    margin-left: 13%;
+    margin-right: 13%;
+}
+.wrap-it{
+    word-wrap: break-word;
+}
+.card-title {
+    color: black;
+    font-size: 35px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.card-text {
+    color: black;
+    font-size: 20px;
+    font-weight: 400;
+}
+.myButton {
+    font-size: 20px;
+    height: 50px;
+    width: 125px;
+    margin-top: 10px;
+    background-color: blueviolet;
+    color: black;
+    border-radius: 20px;
+}

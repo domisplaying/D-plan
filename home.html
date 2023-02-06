@@ -1,148 +1,157 @@
 <html>
+
 <head>
-    <title>D-plan</title>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/css/bootstrap.min.css"
-        integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" crossorigin="anonymous">
-    <script src="https://code.jquery.com/jquery-3.2.1.slim.min.js"
-        integrity="sha384-KJ3o2DKtIkvYIK3UENzmM7KCkRr/rE9/Qpg6aAZGJwFDMVNA/GpGFF93hXpG5KkN"
-        crossorigin="anonymous"></script>
-    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.12.9/dist/umd/popper.min.js"
-        integrity="sha384-ApNbgh9B+Y1QKtv3Rn7W3mgPxhU9K/ScQsAP7hUibX39j7fakFPskvXusvfa0b4Q"
-        crossorigin="anonymous"></script>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/js/bootstrap.min.js"
-        integrity="sha384-JZR6Spejh4U02d8jOt6vLEHfe/JQGiRRSQQxSfFWpi1MquVdAyjUar5+76PVCmYl"
-        crossorigin="anonymous"></script>
-    <link href="css/home.css" rel="stylesheet">
-    <link href="css/modal.css" rel="stylesheet">
-    <script src="js/accounts.js"></script>
-    <script src="js/projects.js"></script>
-    <script src="js/main.js"></script>
+  <title>D-plan</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/css/bootstrap.min.css"
+    integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" crossorigin="anonymous">
+  <script src="https://code.jquery.com/jquery-3.2.1.slim.min.js"
+    integrity="sha384-KJ3o2DKtIkvYIK3UENzmM7KCkRr/rE9/Qpg6aAZGJwFDMVNA/GpGFF93hXpG5KkN"
+    crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/popper.js@1.12.9/dist/umd/popper.min.js"
+    integrity="sha384-ApNbgh9B+Y1QKtv3Rn7W3mgPxhU9K/ScQsAP7hUibX39j7fakFPskvXusvfa0b4Q"
+    crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/js/bootstrap.min.js"
+    integrity="sha384-JZR6Spejh4U02d8jOt6vLEHfe/JQGiRRSQQxSfFWpi1MquVdAyjUar5+76PVCmYl"
+    crossorigin="anonymous"></script>
+
+
+  <link href="css/home.css" rel="stylesheet">
+  <link href="css/modal.css" rel="stylesheet">
+  <script src="js/accounts.js"></script>
+  <script src="js/projects.js"></script>
+  <script src="js/main.js"></script>
 </head>
-<body onload="setNavBar(); getProfile();">
-    <div id="navbar"></div>
-    <div class="container-fluid" href="#" data-toggle="modal" data-target="#createProject">
-        <div class="box">Create a new Project</div>
-    </div>
-    <div class="container-fluid-projects">
-      <div class="title">All Projects</div>
-      <hr class="new5">
+
+<body onload="setNavBar(); getProfile(); getUserProjects();">
+  <div id="navbar"></div>
+  <div class="container-fluid" href="#" data-toggle="modal" data-target="#createProject">
+    <div class="box">Create a new Project</div>
+  </div>
+  <div class="container-fluid-projects">
+    <div class="title">All Projects</div>
+    <hr class="new5">
+    <div id="projectsRow" class="row">
+      <swiper-container id="allProjectsDisplay" pagination="true" pagination-clickable="true" class="mySwiper" space-between="30" slides-per-view="2" free-mode="true">
+        <h1>Loading...</h1>
+      </swiper-container>
     </div>
     <div class="container-fluid-projects">
       <div class="title">Completed Projects</div>
       <hr class="new5">
     </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/swiper@9/swiper-element-bundle.min.js"></script>
 </body>
 
 </html>
 
 <!--profile-->
 <div class="modal fade" id="profile" tabindex="-1" role="dialog">
-    <div class="modal-dialog modal-dialog-scrollable" role="document">
-        <div class="modal-content">
-            <div class="modal-header">
-                <div class="modal-title">Account Details</div>
-                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                    <span aria-hidden="true">&times;</span>
-                </button>
+  <div class="modal-dialog modal-dialog-scrollable" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <div class="modal-title">Account Details</div>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-input-box">
+          <div class="col">
+            <div class="row">
+              <span class="details">Username</span>
             </div>
-            <div class="modal-body">
-                <div class="modal-input-box">
-                    <div class="col">
-                        <div class="row">
-                            <span class="details">Username</span>
-                        </div>
-                        <div class="row" id="profileUsername">
-                        </div>
-                    </div>
-                </div>
-                <div class="modal-input-box">
-                    <div class="col">
-                        <div class="row">
-                            <span class="details">Email</span>
-                        </div>
-                        <div class="row">
-                            <input type="email" id="profileEmail" placeholder="Enter your email address" size="50">
-                        </div>
-                    </div>
-                </div>
-                <div class="modal-input-box">
-                    <div class="col">
-                        <div class="row">
-                            <span class="details">Password</span>
-                        </div>
-                        <div class="row">
-                            <input type="password" id="profilePassword" placeholder="Enter your password" size="50">
-                        </div>
-                    </div>
-                </div>
-                <div class="modal-input-box">
-                    <div class="col">
-                        <div class="row">
-                            <span class="details">Confirm Password</span>
-                        </div>
-                        <div class="row">
-                            <input type="password" id="profileConfirmPassword" placeholder="Re-enter your password"
-                                size="50">
-                        </div>
-                    </div>
-                </div>
+            <div class="row" id="profileUsername">
             </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-danger" onclick="logout();">Logout</button>
-                <button type="button" class="btn btn-warning" onclick="updateProfile();">Edit Account</button>
-                <button type="myButton" class="btn btn-danger" onclick="deleteProfile();">Delete Account</button>
-            </div>
+          </div>
         </div>
+        <div class="modal-input-box">
+          <div class="col">
+            <div class="row">
+              <span class="details">Email</span>
+            </div>
+            <div class="row">
+              <input type="email" id="profileEmail" placeholder="Enter your email address" size="50">
+            </div>
+          </div>
+        </div>
+        <div class="modal-input-box">
+          <div class="col">
+            <div class="row">
+              <span class="details">Password</span>
+            </div>
+            <div class="row">
+              <input type="password" id="profilePassword" placeholder="Enter your password" size="50">
+            </div>
+          </div>
+        </div>
+        <div class="modal-input-box">
+          <div class="col">
+            <div class="row">
+              <span class="details">Confirm Password</span>
+            </div>
+            <div class="row">
+              <input type="password" id="profileConfirmPassword" placeholder="Re-enter your password" size="50">
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-danger" onclick="logout();">Logout</button>
+        <button type="button" class="btn btn-warning" onclick="updateProfile();">Edit Account</button>
+        <button type="myButton" class="btn btn-danger" onclick="deleteProfile();">Delete Account</button>
+      </div>
     </div>
+  </div>
 </div>
 
 <!--create project-->
 <div class="modal fade" id="createProject" tabindex="-1" role="dialog">
-    <div class="modal-dialog modal-dialog-scrollable" role="document">
-      <div class="modal-content">
-        <div class="modal-header">
-            <div class="modal-title">New Project</div>
-            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                <span aria-hidden="true">&times;</span>
-            </button>
-        </div>
-        <div class="modal-body">
-          <div class="modal-input-box">
-            <div class="col">
-              <div class="row">
-                <span class="details">Project Name</span>
-              </div>
-              <div class="row">
-                <input type="text" id="createProjectName" placeholder="Project name..." size="50">
-              </div>
+  <div class="modal-dialog modal-dialog-scrollable" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <div class="modal-title">New Project</div>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-input-box">
+          <div class="col">
+            <div class="row">
+              <span class="details">Project Name</span>
             </div>
-          </div>
-          <div class="modal-input-box">
-            <div class="col">
-              <div class="row">
-                <span class="details">Expected Completion Date</span>
-              </div>
-              <div class="row">
-                <input type="date" id="createProjectECD">
-              </div>
-            </div>
-          </div>
-          <div class="modal-input-box">
-            <div class="col">
-              <div class="row">
-                <span class="details">Description</span>
-              </div>
-              <div class="row">
-                <textarea id="createProjectDescription" rows="4" cols="52"></textarea>
-              </div>
+            <div class="row">
+              <input type="text" id="createProjectName" placeholder="Project name..." size="50">
             </div>
           </div>
         </div>
-        <div class="modal-footer">
-          <button type="myButton" class="btn btn-success" onclick="createProject()">Create</button>
+        <div class="modal-input-box">
+          <div class="col">
+            <div class="row">
+              <span class="details">Expected Completion Date</span>
+            </div>
+            <div class="row">
+              <input type="date" id="createProjectECD">
+            </div>
+          </div>
         </div>
+        <div class="modal-input-box">
+          <div class="col">
+            <div class="row">
+              <span class="details">Description</span>
+            </div>
+            <div class="row">
+              <textarea id="createProjectDescription" rows="4" cols="52"></textarea>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="myButton" class="btn btn-success" onclick="createProject()">Create</button>
       </div>
     </div>
   </div>
+</div>
