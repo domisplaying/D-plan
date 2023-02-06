@@ -58,18 +58,22 @@ function getUserProjects() {
 }
 
 function displayProjects(projects) {
-    var card = document.getElementById("allProjectsDisplay");
-    card.innerHTML = "";
+    var all = document.getElementById("allProjectsDisplay");
+    var com = document.getElementById("completedProjectsDisplay");
+    all.innerHTML = "";
+    com.innerHTML = "";
+    console.log(projects.length)
     for (let i = 0; i < projects.length; i++) {
-        console.log(projects[i]);
         var project_name = projects[i].project_name;
         var description = projects[i].description;
         var expected_completion_date = projects[i].expected_completion_date;
         var completion_date = projects[i].completion_date;
+        var completed = projects[i].completed
 
-        //if (completion_date != "") {
-            var cell = '<swiper-slide>\
-            <div class="card" style="width: 300px; height: 450px">\
+        if (!completed) {
+            var cell1 = '\
+            <div class="col mb-4">\
+            <div class="card" style="width: 300px; height: 350px">\
               <div class="card-body">\
                 <div class="card-title">' + project_name + '</div>\
                 <p class="card-text wrap-it">Description: ' + description + '</p>\
@@ -79,12 +83,25 @@ function displayProjects(projects) {
                     <button class="myButton">Open</button>\
                 </div>\
               </div>\
+              </div>\
+              </div>'
+          all.innerHTML += cell1
+        }
+        else {
+            var cell2 = '\
+            <div class="col mb-4">\
+            <div class="card" style="width: 300px; height: 450px">\
+              <div class="card-body">\
+                <div class="card-title">' + project_name + '</div>\
+                <p class="card-text wrap-it">Description: ' + description + '</p>\
+                <p class="card-text wrap-it">Completed on: ' + completion_date + '</p>\
+                <div style="text-align:center">\
+                    <button class="myButton">Open</button>\
+                </div>\
+              </div>\
             </div>\
-          </swiper-slide>'
-            card.insertAdjacentHTML('afterbegin', cell)
-        //}
-        //else {
-
-        //}
+            </div>'
+          com.innerHTML += cell2
+        }
     }
 }
