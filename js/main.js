@@ -1,6 +1,7 @@
 const url = "https://hpkd7itphd.execute-api.us-east-1.amazonaws.com/"
 
 var myProjects = [];
+var selectedProject;
 
 function setNavBar() {
   var account_details = JSON.parse(sessionStorage.getItem("account_details"));
@@ -21,7 +22,7 @@ function setNavBar() {
     <div class="collapse navbar-collapse" id="navbarText">\
       <ul class="navbar-nav mr-auto">\
         <li class="nav-item active">\
-          <a class="nav-link" href="#">Home <span class="sr-only">(current)</span></a>\
+          <a class="nav-link" href="home.html">Home <span class="sr-only">(current)</span></a>\
         </li>\
         <li class="nav-item">\
           <a class="nav-link" href="#">Connect</a>\

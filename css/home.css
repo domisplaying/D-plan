@@ -11,10 +11,10 @@
     margin-left: 13%;
     margin-right: 9%;
 }
-.box {
+.createButton {
     border-radius: 20px;
     color: black;
-    border: 3px solid blueviolet;
+    border: 3px solid lightgreen;
     padding: 10px;
     display: flex;
     align-items: center;
@@ -23,8 +23,40 @@
     font-size: 25px;
     font-weight: 600;
 }
-.box:hover {
-    background-color: blueviolet;
+.createButton:hover {
+    background-color: lightgreen;
+    color: black;
+}
+.editButton {
+    border-radius: 20px;
+    color: black;
+    border: 3px solid orange;
+    padding: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 5px;
+    font-size: 25px;
+    font-weight: 600;
+}
+.editButton:hover {
+    background-color: orange;
+    color: black;
+}
+.deleteButton {
+    border-radius: 20px;
+    color: black;
+    border: 3px solid red;
+    padding: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 5px;
+    font-size: 25px;
+    font-weight: 600;
+}
+.deleteButton:hover {
+    background-color: red;
     color: black;
 }
 .container-fluid-projects .title {
@@ -49,6 +81,10 @@ hr.new5 {
     align-items: center;
     justify-content: center;
 }
+.card {
+    width: 300px; 
+    height: 350px
+}
 .card-text {
     color: black;
     font-size: 15px;
@@ -62,4 +98,43 @@ hr.new5 {
     background-color: blueviolet;
     color: black;
     border-radius: 20px;
+}
+.dialogueFullscreen {
+    max-width: 100%; 
+    height: 100%; 
+    margin: 0; 
+    padding: 0;
+}
+.contentFullscreen {
+    height: auto; 
+    min-height: 100%; 
+    border-radius: 0%;
+}
+.modal-projectName {
+    color: black;
+    font-size: 35px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.sideButton {
+    position: absolute;
+    right: 1%;
+    width: 200px;
+    height: auto;
+}
+.sideButton2 {
+    position: absolute;
+    top: 25%;
+    right: 1%;
+    width: 200px;
+    height: auto;
+}
+.sideButton3 {
+    position: absolute;
+    top: 47%;
+    right: 1%;
+    width: 200px;
+    height: auto;
 }

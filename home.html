@@ -27,7 +27,7 @@
 <body onload="setNavBar(); getProfile(); getUserProjects();">
   <div id="navbar"></div>
   <div class="container-fluid" href="#" data-toggle="modal" data-target="#createProject">
-    <div class="box">Create a new Project</div>
+    <div class="createButton">Create a new Project</div>
   </div>
   <div class="container-fluid-projects">
     <div class="title">All Projects</div>
@@ -43,8 +43,6 @@
         <div id="completedProjectsDisplay" class="row row-cols-1 row-cols-md-3"><h1>Loading...</h1></div>
       </div>
     </div>
-
-    <script src="https://cdn.jsdelivr.net/npm/swiper@9/swiper-element-bundle.min.js"></script>
 </body>
 
 </html>
@@ -153,6 +151,35 @@
       </div>
       <div class="modal-footer">
         <button type="myButton" class="btn btn-success" onclick="createProject()">Create</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!--show project-->
+<div class="modal" id="showProject" tabindex="-1" role="dialog">
+  <div class="modal-dialog dialogueFullscreen" role="document">
+    <div class="modal-content contentFullscreen">
+      <div class="modal-header">
+        <div class="modal-projectName w-100">Project Name</div>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="sideButton" href="#" data-toggle="modal" data-target="#createProject">
+          <div class="createButton">Add task</div>
+        </div>
+        <div class="sideButton2" href="#" data-toggle="modal" data-target="#createProject">
+          <div class="editButton">Edit Project</div>
+        </div>
+        <div class="sideButton3" href="#" data-toggle="modal" data-target="#createProject">
+          <div class="deleteButton">Delete Project</div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+        <button type="button" class="btn btn-primary">Save changes</button>
       </div>
     </div>
   </div>

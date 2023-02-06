@@ -44,7 +44,7 @@ function getUserProjects() {
         response = JSON.parse(request.responseText);
         if (response.Count > 0 || response.length > 0) {
             if (response.Count > 0) {
-                myProjects = response.Items
+                myProjects = response.Items;
                 displayProjects(response.Items);
             }
             else {
@@ -63,19 +63,17 @@ function displayProjects(projects) {
     var com = document.getElementById("completedProjectsDisplay");
     all.innerHTML = "";
     com.innerHTML = "";
-    console.log(projects.length)
     for (let i = 0; i < projects.length; i++) {
         var project_name = projects[i].project_name;
         var description = projects[i].description;
         var expected_completion_date = projects[i].expected_completion_date;
         var completion_date = projects[i].completion_date;
         var completed = projects[i].completed;
-        console.log(projects[i])
 
         if (!completed) {
             var cell1 = '\
             <div class="col mb-4">\
-            <div class="card" style="width: 300px; height: 350px">\
+            <div class="card" href="#" data-toggle="modal" data-target="#showProject" onClick="showProjectDetails(\'' + i + '\')">\
               <div class="card-body">\
                 <div class="card-title">' + project_name + '</div>\
                 <p class="card-text wrap-it">Description: ' + description + '</p>\
@@ -92,7 +90,7 @@ function displayProjects(projects) {
         else {
             var cell2 = '\
             <div class="col mb-4">\
-            <div class="card" style="width: 300px; height: 350px">\
+            <div class="card" href="#" data-toggle="modal" data-target="#showProject">\
               <div class="card-body">\
                 <div class="card-title">' + project_name + '</div>\
                 <p class="card-text wrap-it">Description: ' + description + '</p>\
@@ -108,8 +106,6 @@ function displayProjects(projects) {
     }
 }
 
-function displaySelectedProject(i) {
-    project = myProjects[i]
-    console.log(project);
-    window.location = "project.html";
+function showProjectDetails(i) {
+    console.log(myProjects[i]);
 }
