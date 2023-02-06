@@ -44,6 +44,7 @@ function getUserProjects() {
         response = JSON.parse(request.responseText);
         if (response.Count > 0 || response.length > 0) {
             if (response.Count > 0) {
+                myProjects = response.Items
                 displayProjects(response.Items);
             }
             else {
@@ -68,7 +69,8 @@ function displayProjects(projects) {
         var description = projects[i].description;
         var expected_completion_date = projects[i].expected_completion_date;
         var completion_date = projects[i].completion_date;
-        var completed = projects[i].completed
+        var completed = projects[i].completed;
+        console.log(projects[i])
 
         if (!completed) {
             var cell1 = '\
@@ -80,7 +82,7 @@ function displayProjects(projects) {
                 <p class="card-text wrap-it">Completed percent: </p>\
                 <p class="card-text wrap-it">Complete by: ' + expected_completion_date + '</p>\
                 <div style="text-align:center">\
-                    <button class="myButton">Open</button>\
+                    <button type="button" class="myButton" onclick="displaySelectedProject(\'' + i + '\');">Open</button>\
                 </div>\
               </div>\
               </div>\
@@ -90,13 +92,13 @@ function displayProjects(projects) {
         else {
             var cell2 = '\
             <div class="col mb-4">\
-            <div class="card" style="width: 300px; height: 450px">\
+            <div class="card" style="width: 300px; height: 350px">\
               <div class="card-body">\
                 <div class="card-title">' + project_name + '</div>\
                 <p class="card-text wrap-it">Description: ' + description + '</p>\
                 <p class="card-text wrap-it">Completed on: ' + completion_date + '</p>\
                 <div style="text-align:center">\
-                    <button class="myButton">Open</button>\
+                    <button class="myButton" onclick="displaySelectedProject(\'' + i + '\');">Open</button>\
                 </div>\
               </div>\
             </div>\
@@ -104,4 +106,10 @@ function displayProjects(projects) {
           com.innerHTML += cell2
         }
     }
+}
+
+function displaySelectedProject(i) {
+    project = myProjects[i]
+    console.log(project);
+    window.location = "project.html";
 }

@@ -1,5 +1,7 @@
 const url = "https://hpkd7itphd.execute-api.us-east-1.amazonaws.com/"
 
+var myProjects = [];
+
 function setNavBar() {
   var account_details = JSON.parse(sessionStorage.getItem("account_details"));
 
