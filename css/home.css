@@ -118,23 +118,21 @@ hr.new5 {
     align-items: center;
     justify-content: center;
 }
-.sideButton {
-    position: absolute;
-    right: 1%;
+.addButton {
+    border-radius: 20px;
+    color: black;
+    border: 3px solid lightgreen;
+    padding: 10px;
     width: 200px;
-    height: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 5px;
+    font-size: 25px;
+    font-weight: 600;
 }
-.sideButton2 {
-    position: absolute;
-    top: 25%;
-    right: 1%;
-    width: 200px;
-    height: auto;
-}
-.sideButton3 {
-    position: absolute;
-    top: 47%;
-    right: 1%;
-    width: 200px;
-    height: auto;
+.center {
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
