@@ -22,11 +22,8 @@ function setNavBar() {
     </button>\
     <div class="collapse navbar-collapse" id="navbarText">\
       <ul class="navbar-nav mr-auto">\
-        <li class="nav-item active">\
-          <a class="nav-link" href="home.html">Home <span class="sr-only">(current)</span></a>\
-        </li>\
         <li class="nav-item">\
-        <a class="nav-link" href="#">Projects</a>\
+        <a class="nav-link" href="home.html">Projects</a>\
       </li>\
       <li class="nav-item">\
         <a class="nav-link" href="tasks.html">Tasks</a>\
