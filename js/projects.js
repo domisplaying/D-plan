@@ -108,12 +108,39 @@ function displayProjects(projects) {
 
 function showProjectDetails(i) {
     console.log(myProjects[i]);
-    project = myProjects[i];
-    console.log(project.id);
-    getProjectTasks(project.id);
+    selectedProject = myProjects[i];
 
-    document.getElementById("showProjectHeader").innerHTML = '<div class="modal-projectName w-100">' + project.project_name + '</div>\
+    document.getElementById("showProjectHeader").innerHTML = '<div class="modal-projectName w-100">' + selectedProject.project_name + '</div>\
     <button type="button" class="close" data-dismiss="modal" aria-label="Close">\
       <span aria-hidden="true">&times;</span>\
     </button>'
+
+    document.getElementById("myTasks").innerHTML = ''
+
+    getProjectTasks(selectedProject.id);
+}
+
+//function not in use
+function deleteProjectModal() {
+    document.getElementById("deleteProjectHeader").innerHTML = '<div class="modal-title">' + myProjects[i].project_name + '</div>'
+    document.getElementById("deleteProjectMessage").innerHTML = '<h4>Are you sure that you want to delete ' + myProjects[i].project_name + '</h4>'
+}
+
+function deleteProject() {
+    console.log(selectedProject);
+
+    var response = '';
+    var request = new XMLHttpRequest();
+    request.open("DELETE", url + "projects/" +  selectedProject.id, true);
+
+    request.onload = function() {
+        response = JSON.parse(request.responseText); 
+        if (response.message == "Project has been deleted successfully!") {
+            window.location = "home.html"
+        } else {
+            alert('Error. Unable to delete project.');
+        }
+    }
+
+    request.send();
 }

@@ -6,8 +6,8 @@ function getProjectTasks(id) {
         response = JSON.parse(request.responseText);
         if (response.Count > 0 || response.length > 0) {
             if (response.Count > 0) {
-                console.log(response.Items)
-                console.log("It works")
+                projectTasks = response.Items
+                displayTasks(response.Items);
             }
             else {
                 console.log("error")
@@ -18,4 +18,11 @@ function getProjectTasks(id) {
         }
     }
     request.send();
+}
+
+function displayTasks(tasks) {
+    console.log(tasks);
+    for (let i = 0; i < tasks.length; i++) {
+        console.log(tasks[i].assigned)
+    }
 }

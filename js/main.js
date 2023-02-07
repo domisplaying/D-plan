@@ -1,6 +1,7 @@
 const url = "https://hpkd7itphd.execute-api.us-east-1.amazonaws.com/"
 
 var myProjects = [];
+var projectTasks = [];
 var selectedProject;
 
 function setNavBar() {
@@ -24,6 +25,12 @@ function setNavBar() {
         <li class="nav-item active">\
           <a class="nav-link" href="home.html">Home <span class="sr-only">(current)</span></a>\
         </li>\
+        <li class="nav-item">\
+        <a class="nav-link" href="#">Projects</a>\
+      </li>\
+      <li class="nav-item">\
+        <a class="nav-link" href="#">Tasks</a>\
+      </li>\
         <li class="nav-item">\
           <a class="nav-link" href="#">Connect</a>\
         </li>\
