@@ -29,7 +29,7 @@ function setNavBar() {
         <a class="nav-link" href="#">Projects</a>\
       </li>\
       <li class="nav-item">\
-        <a class="nav-link" href="#">Tasks</a>\
+        <a class="nav-link" href="tasks.html">Tasks</a>\
       </li>\
         <li class="nav-item">\
           <a class="nav-link" href="#">Connect</a>\

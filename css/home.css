@@ -83,7 +83,7 @@ hr.new5 {
 }
 .card {
     width: 300px; 
-    height: 350px
+    height: auto;
 }
 .card-text {
     color: black;
