@@ -134,6 +134,6 @@ function getProjectTasks(id) {
 function displayTasks(tasks) {
     console.log(tasks);
     for (let i = 0; i < tasks.length; i++) {
-        console.log(tasks[i].assigned)
+        //console.log(tasks[i].assigned)
     }
 }

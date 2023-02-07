@@ -136,3 +136,17 @@ hr.new5 {
     align-items: center;
     justify-content: center;
 }
+.container-fluid-tasks {
+    margin-top: 20px;
+    /* border: 2px solid green; */
+    height: 1000px;
+}
+.collaborator {
+    border: 2px solid blue; 
+    height: 1000px; 
+    margin-left: 20px;
+}
+.tasks {
+    border: 2px solid red; 
+    height: 1000px;
+}

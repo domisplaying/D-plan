@@ -115,9 +115,22 @@ function showProjectDetails(i) {
       <span aria-hidden="true">&times;</span>\
     </button>'
 
+    //show collaborators
+    var table = document.getElementById("projectCollaborators")
+    table.innerHTML = '<div class="projectCollaborator">All Tasks</div><div class="projectCollaborator">' + selectedProject.project_owner + '</div>';
+    if (selectedProject.collaborators.length > 0) {
+        for (let i = 0; i < selectedProject.collaborators.length; i++) {
+            cell = '\
+            <div class="projectCollaborator">' + selectedProject.collaborators[i] + '</div>\
+            '
+            table.innerHTML += cell
+        }
+    }
+    table.innerHTML += '<div class="projectCollaborator">Completed Tasks</div>'
+
+
     //update modal
     document.getElementById("updateProjectName").value = selectedProject.project_name;
-    console.log(selectedProject.expected_completion_date);
 
     var [day, month, year] = selectedProject.expected_completion_date.split('/');
     var date = `${year}-${month}-${day}`;
