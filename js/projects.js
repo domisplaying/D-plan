@@ -19,7 +19,7 @@ function createProject() {
         response = JSON.parse(request.responseText);
         console.log(response)
         console.log(response.message);
-        console.log(typeof(response.message));
+        console.log(typeof (response.message));
         if (response.message == "Project created successfully") {
             $('#createProject').modal('hide');
             $("#createProject").trigger("reset");
@@ -39,7 +39,7 @@ function getUserProjects() {
     var response = '';
 
     var request = new XMLHttpRequest();
-    request.open("GET", url + "projects/" +  username, true);
+    request.open("GET", url + "projects/" + username, true);
     request.onload = function () {
         response = JSON.parse(request.responseText);
         if (response.Count > 0 || response.length > 0) {
@@ -85,7 +85,7 @@ function displayProjects(projects) {
               </div>\
               </div>\
               </div>'
-          all.innerHTML += cell1
+            all.innerHTML += cell1
         }
         else {
             var cell2 = '\
@@ -101,7 +101,7 @@ function displayProjects(projects) {
               </div>\
             </div>\
             </div>'
-          com.innerHTML += cell2
+            com.innerHTML += cell2
         }
     }
 }
@@ -115,9 +115,56 @@ function showProjectDetails(i) {
       <span aria-hidden="true">&times;</span>\
     </button>'
 
-    document.getElementById("myTasks").innerHTML = ''
+    //update modal
+    document.getElementById("updateProjectName").value = selectedProject.project_name;
+    console.log(selectedProject.expected_completion_date);
+
+    var [day, month, year] = selectedProject.expected_completion_date.split('/');
+    var date = `${year}-${month}-${day}`;
+
+    document.getElementById("updateECD").value = date;
+
+    document.getElementById("updateDescription").value = selectedProject.description;
 
     getProjectTasks(selectedProject.id);
+}
+
+function updateProject() {
+    var response = "";
+
+    var jsonData = new Object();
+    jsonData.id = selectedProject.id;
+    jsonData.project_name = document.getElementById("updateProjectName").value;
+    jsonData.project_owner = selectedProject.project_owner;
+    jsonData.collaborators = selectedProject.collaborators;
+    jsonData.completed = selectedProject.completed;
+    jsonData.completion_date = selectedProject.completion_date;
+    var [year, month, day] = document.getElementById("updateECD").value.split('-');
+    var date = `${day}/${month}/${year}`;
+    jsonData.expected_completion_date = date;
+    jsonData.description = document.getElementById("updateDescription").value;
+
+    if (jsonData.project_name == "" || jsonData.expected_completion_date == '') {
+        alert("Project name and expected completion date is required!"); return;
+    }
+
+    var request = new XMLHttpRequest();
+
+    request.open("PUT", url + "projects", true)
+
+    request.onload = function () {
+        response = JSON.parse(request.responseText);
+        console.log(jsonData)
+        console.log(url + "projects");
+        console.log(response.message);
+        if (response.message == "Project has been updated successfully") {
+            window.location = "home.html"
+        } else {
+            alert('Unable to update project.');
+        }
+    };
+
+    request.send(JSON.stringify(jsonData));
 }
 
 //function not in use
@@ -131,10 +178,10 @@ function deleteProject() {
 
     var response = '';
     var request = new XMLHttpRequest();
-    request.open("DELETE", url + "projects/" +  selectedProject.id, true);
+    request.open("DELETE", url + "projects/" + selectedProject.id, true);
 
-    request.onload = function() {
-        response = JSON.parse(request.responseText); 
+    request.onload = function () {
+        response = JSON.parse(request.responseText);
         if (response.message == "Project has been deleted successfully!") {
             window.location = "home.html"
         } else {

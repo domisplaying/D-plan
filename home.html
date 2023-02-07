@@ -34,16 +34,20 @@
     <div class="title">All Projects</div>
     <hr class="new5">
     <div class="container-fluid-items">
-      <div id="allProjectsDisplay" class="row row-cols-1 row-cols-md-3"><h1>Loading...</h1></div>
-    </div>
-  </div>
-    <div class="container-fluid-projects">
-      <div class="title">Completed Projects</div>
-      <hr class="new5">
-      <div class="container-fluid-items">
-        <div id="completedProjectsDisplay" class="row row-cols-1 row-cols-md-3"><h1>Loading...</h1></div>
+      <div id="allProjectsDisplay" class="row row-cols-1 row-cols-md-3">
+        <h1>Loading...</h1>
       </div>
     </div>
+  </div>
+  <div class="container-fluid-projects">
+    <div class="title">Completed Projects</div>
+    <hr class="new5">
+    <div class="container-fluid-items">
+      <div id="completedProjectsDisplay" class="row row-cols-1 row-cols-md-3">
+        <h1>Loading...</h1>
+      </div>
+    </div>
+  </div>
 </body>
 
 </html>
@@ -167,7 +171,7 @@
         <div class="sideButton" href="#" data-toggle="modal" data-target="#createProject">
           <div class="createButton">Add task</div>
         </div>
-        <div class="sideButton2" href="#" data-toggle="modal" data-target="#createProject">
+        <div class="sideButton2" href="#" data-toggle="modal" data-target="#editProject">
           <div class="editButton">Edit Project</div>
         </div>
         <div class="sideButton3" href="#" data-toggle="modal" data-target="#deleteProject">
@@ -179,6 +183,56 @@
       <div class="modal-footer">
         <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
         <button type="button" class="btn btn-primary">Save changes</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!--update project-->
+<div class="modal fade" id="editProject" tabindex="-1" role="dialog">
+  <div class="modal-dialog modal-dialog-scrollable" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <div class="modal-title">Project Details</div>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-input-box">
+          <div class="col">
+            <div class="row">
+              <span class="details">Project Name</span>
+            </div>
+            <div class="row">
+              <input type="text" id="updateProjectName" placeholder="Enter a project name" size="50">
+            </div>
+          </div>
+        </div>
+        <div class="modal-input-box">
+          <div class="col">
+            <div class="row">
+              <span class="details">Complete by</span>
+            </div>
+            <div class="row">
+              <input type="date" class="form-control" id="updateECD">
+            </div>
+          </div>
+        </div>
+        <div class="modal-input-box">
+          <div class="col">
+            <div class="row">
+              <span class="details">Description</span>
+            </div>
+            <div class="row">
+              <input type="text" id="updateDescription" placeholder="Give your project a description" size="50">
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary">Cancel</button>
+        <button type="button" class="btn btn-success" onclick="updateProject();">Save changes</button>
       </div>
     </div>
   </div>
@@ -201,7 +255,8 @@
       </div>
       <div class="modal-footer">
         <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
-        <button type="button" class="btn btn-danger" data-dismiss="modal" onclick="deleteProject()">Confirm delete</button>
+        <button type="button" class="btn btn-danger" data-dismiss="modal" onclick="deleteProject()">Confirm
+          delete</button>
       </div>
     </div>
   </div>
