@@ -25,7 +25,7 @@
   <script src="js/main.js"></script>
 </head>
 
-<body onload="setNavBar(); getProfile(); getUserProjects();">
+<body onload="setNavBar(); getProfile(); getUserProjects(); getAllUsers();">
   <div id="navbar"></div>
   <div class="container-fluid">
     <div class="createButton" href="#" data-toggle="modal" data-target="#createProject">Create a new Project</div>
@@ -136,6 +136,18 @@
         <div class="modal-input-box">
           <div class="col">
             <div class="row">
+              <span class="details">Collaborators</span>
+            </div>
+            <div class="row">
+              <input list="users" name="users">
+              <datalist id="users">
+              </datalist>
+            </div>
+          </div>
+        </div>
+        <div class="modal-input-box">
+          <div class="col">
+            <div class="row">
               <span class="details">Expected Completion Date</span>
             </div>
             <div class="row">
@@ -172,8 +184,12 @@
           <div class="addButton" href="#" data-toggle="modal" data-target="#createProject">
             <div>Add task</div>
           </div>
-          <img src="/images/edit-image-icon.jpg" style="height: 50px; width: 50px; margin-right: 10px; position: absolute; right: 70px;" href="#" data-toggle="modal" data-target="#editProject">
-          <img src="/images/delete-icon.jpg" style="height: 50px; width: 50px; margin-right: 10px; position: absolute; right: 10px;" href="#" data-toggle="modal" data-target="#deleteProject">
+          <img src="/images/edit-image-icon.jpg"
+            style="height: 50px; width: 50px; margin-right: 10px; position: absolute; right: 70px;" href="#"
+            data-toggle="modal" data-target="#editProject">
+          <img src="/images/delete-icon.jpg"
+            style="height: 50px; width: 50px; margin-right: 10px; position: absolute; right: 10px;" href="#"
+            data-toggle="modal" data-target="#deleteProject">
         </div>
         <div class="container-fluid-tasks" id="projectCollaborators" class="row row-cols-1 row-cols-md-3">
         </div>

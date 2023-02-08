@@ -61,6 +61,37 @@ function loginUser() {
     request.send(JSON.stringify(jsonData))
 }
 
+function getAllUsers() {
+    //display all users when a project is being created (when creating a project, list the possible collaborators)
+    var account_details = JSON.parse(sessionStorage.getItem("account_details"));
+    var table = document.getElementById("users")
+    table.innerHTML = ''
+    var response = '';
+
+    var request = new XMLHttpRequest();
+    request.open("GET", url + "accounts", true);
+    request.onload = function () {
+        response = JSON.parse(request.responseText);
+        if (response.Count > 1 || response.length > 1) {
+            if (response.Count > 1) {
+                for (let i = 0; i < response.Items.length; i++) {
+                    if (response.Items[i].username == account_details.username) {
+                    }
+                    else {
+                        console.log(response.Items[i].username)
+                        cell = '<option value="' + response.Items[i].username + '">'
+                        table.innerHTML += cell;
+                    }
+                }
+            }
+        }
+        else {
+            console.error("GetAllUsers function")
+        }
+    }
+    request.send()
+}
+
 function getProfile() {
     var account_details = JSON.parse(sessionStorage.getItem("account_details"));
     document.getElementById("profileEmail").value = account_details.email;
