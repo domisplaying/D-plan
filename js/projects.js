@@ -130,6 +130,12 @@ function displayProjects(projects) {
             com.innerHTML += cell2
         }
     }
+    if (all.innerHTML == "") {
+        all.innerHTML = "<h1>Start by creating a project</h1>";
+    }
+    if (com.innerHTML == "") {
+        com.innerHTML = "<h1>Completed projects will be displayed here</h1>";
+    }
 }
 
 function showProjectDetails(i) {

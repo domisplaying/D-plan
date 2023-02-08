@@ -15,6 +15,10 @@ body {
     margin-left: 13%;
     margin-right: 9%;
 }
+h1 {
+    text-align: center;
+    color: #4867c7;
+}
 .createButton {
     border-radius: 20px;
     color: white;
