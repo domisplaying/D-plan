@@ -145,6 +145,10 @@ function displayTasks(tasks) {
                 <p class="card-text wrap-it">Assigned to: ' + tasks[i].assigned + '</p>\
                 <p class="card-text wrap-it">Complete by: ' + tasks[i].expected_completion_date + '</p>\
                 <p class="card-text wrap-it">Completed on: ' + tasks[i].completion_date + '</p>\
+                <div class="row justify-content-center">\
+                    <button style="width:80px; height: 40px; margin-right:50px">Edit</button>\
+                    <button style="width:80px; height: 40px">Delete</button>\
+                </div>\
               </div>\
             </div>\
             </div>'
@@ -161,6 +165,10 @@ function displayTasks(tasks) {
                     <p class="card-text wrap-it">Assigned to: ' + tasks[i].assigned + '</p>\
                     <p class="card-text wrap-it">Complete by: ' + tasks[i].expected_completion_date + '</p>\
                     <p class="card-text wrap-it">Completed on: --</p>\
+                    <div class="row justify-content-center">\
+                        <button style="width:80px; height: 40px; margin-right:50px">Edit</button>\
+                        <button style="width:80px; height: 40px">Delete</button>\
+                    </div>\
                   </div>\
                 </div>\
                 </div>'
@@ -176,6 +184,10 @@ function displayTasks(tasks) {
                 <p class="card-text wrap-it">Assigned to: ' + tasks[i].assigned + '</p>\
                 <p class="card-text wrap-it">Complete by: ' + tasks[i].expected_completion_date + '</p>\
                 <p class="card-text wrap-it">Completed on: --</p>\
+                <div class="row justify-content-center">\
+                    <button style="width:80px; height: 40px; margin-right:50px">Edit</button>\
+                    <button style="width:80px; height: 40px">Delete</button>\
+                </div>\
               </div>\
             </div>\
             </div>'
