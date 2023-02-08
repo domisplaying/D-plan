@@ -23,7 +23,7 @@ function createProject() {
         if (response.message == "Project created successfully") {
             $('#createProject').modal('hide');
             $("#createProject").trigger("reset");
-            window.reload();
+            window.location = "home.html"
         }
         else {
             alert("Error. Project was not created");
@@ -117,16 +117,27 @@ function showProjectDetails(i) {
 
     //show collaborators
     var table = document.getElementById("projectCollaborators")
-    table.innerHTML = '<div class="projectCollaborator">All Tasks</div><div class="projectCollaborator">' + selectedProject.project_owner + '</div>';
+    table.innerHTML = '\
+    <div class="title">All Tasks</div>\
+    <hr class="new5">\
+    <div class="row row-cols-1 row-cols-md-3" id="projectAllTasks" style="margin-left:13.25%; margin-right:13.25%;"></div>\
+    <div class="title">' + selectedProject.project_owner + '</div>\
+    <hr class="new5">\
+    <div class="row row-cols-1 row-cols-md-3" id="projectCollaborator' + selectedProject.project_owner + '" style="margin-left:13.25%; margin-right:13.25%;"></div>'
+
     if (selectedProject.collaborators.length > 0) {
         for (let i = 0; i < selectedProject.collaborators.length; i++) {
+            console.log(selectedProject.collaborators[i])
             cell = '\
-            <div class="projectCollaborator">' + selectedProject.collaborators[i] + '</div>\
-            '
+            <div class="title">' + selectedProject.collaborators[i] + '</div>\
+            <hr class="new5">\
+            <div class="row row-cols-1 row-cols-md-3" id="projectCollaborator' + selectedProject.collaborators[i] + '" style="margin-left:13.25%; margin-right:13.25%;"></div>'
             table.innerHTML += cell
         }
     }
-    table.innerHTML += '<div class="projectCollaborator">Completed Tasks</div>'
+    table.innerHTML += '<div class="title">Completed Tasks</div>\
+    <hr class="new5">\
+    <div class="row row-cols-1 row-cols-md-3" id="projectCompletedTasks" style="margin-left:13.25%; margin-right:13.25%;"></div>'
 
 
     //update modal

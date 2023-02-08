@@ -2,7 +2,7 @@ function getUserTasks() {
     var account_details = JSON.parse(sessionStorage.getItem("account_details"));
     var response = '';
     var request = new XMLHttpRequest();
-    request.open("GET", url + "user_tasks/" +  account_details.username , true);
+    request.open("GET", url + "user_tasks/" + account_details.username, true);
     request.onload = function () {
         response = JSON.parse(request.responseText);
         if (response.Count > 0 || response.length > 0) {
@@ -60,7 +60,7 @@ function getPriorityTasks() {
     var account_details = JSON.parse(sessionStorage.getItem("account_details"));
     var response = '';
     var request = new XMLHttpRequest();
-    request.open("GET", url + "priority_tasks/" +  account_details.username , true);
+    request.open("GET", url + "priority_tasks/" + account_details.username, true);
     request.onload = function () {
         response = JSON.parse(request.responseText);
         console.log(response)
@@ -112,7 +112,7 @@ function displayPriorityTasks(tasks) {
 function getProjectTasks(id) {
     var response = '';
     var request = new XMLHttpRequest();
-    request.open("GET", url + "tasks/" +  id, true);
+    request.open("GET", url + "tasks/" + id, true);
     request.onload = function () {
         response = JSON.parse(request.responseText);
         if (response.Count > 0 || response.length > 0) {
@@ -134,6 +134,42 @@ function getProjectTasks(id) {
 function displayTasks(tasks) {
     console.log(tasks);
     for (let i = 0; i < tasks.length; i++) {
-        //console.log(tasks[i].assigned)
+        var table = document.getElementById("projectCollaborator" + tasks[i].assigned);
+        cell = '\
+            <div class="col mb-4">\
+            <div class="card">\
+              <div class="card-body">\
+                <div class="card-title">' + tasks[i].task_name + '</div>\
+                <p class="card-text wrap-it">Complete by: ' + tasks[i].expected_completion_date + '</p>\
+              </div>\
+            </div>\
+            </div>'
+        table.innerHTML += cell;
+        if (tasks[i].completed == true) {
+            var table2 = document.getElementById("projectCompletedTasks");
+            cell2 = '\
+            <div class="col mb-4">\
+            <div class="card">\
+              <div class="card-body">\
+                <div class="card-title">' + tasks[i].task_name + '</div>\
+                <p class="card-text wrap-it">Complete by: ' + tasks[i].expected_completion_date + '</p>\
+              </div>\
+            </div>\
+            </div>'
+            table2.innerHTML += cell2;
+        }
+        else {
+            var table2 = document.getElementById("projectAllTasks");
+            cell2 = '\
+            <div class="col mb-4">\
+            <div class="card">\
+              <div class="card-body">\
+                <div class="card-title">' + tasks[i].task_name + '</div>\
+                <p class="card-text wrap-it">Complete by: ' + tasks[i].expected_completion_date + '</p>\
+              </div>\
+            </div>\
+            </div>'
+            table2.innerHTML += cell2;
+        }
     }
 }
