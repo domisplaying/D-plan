@@ -27,31 +27,15 @@ function displayUserTasks(tasks) {
     for (let i = 0; i < tasks.length; i++) {
         var task_name = tasks[i].task_name;
         var ecd = tasks[i].expected_completion_date;
-        var subtasks = tasks[i].Subtasks
-
-        if (subtasks.length < 1) {
-            cell = '\
-            <div class="col mb-4">\
-            <div class="card" href="#" data-toggle="modal" data-target="#showProject">\
-              <div class="card-body">\
-                <div class="card-title">' + task_name + '</div>\
-                <p class="card-text wrap-it">Complete by: ' + ecd + '</p>\
-              </div>\
+        cell = '\
+        <div class="col mb-4">\
+        <div class="card" href="#" data-toggle="modal" data-target="#showProject">\
+            <div class="card-body">\
+            <div class="card-title">' + task_name + '</div>\
+            <p class="card-text wrap-it">Complete by: ' + ecd + '</p>\
             </div>\
-            </div>'
-        }
-        else {
-            cell = '\
-            <div class="col mb-4">\
-            <div class="card" href="#" data-toggle="modal" data-target="#showProject">\
-              <div class="card-body">\
-                <div class="card-title">' + task_name + '</div>\
-                <p class="card-text wrap-it">Complete by: ' + ecd + '</p>\
-                <p class="card-text wrap-it">Subtasks: ' + subtasks + '</p>\
-              </div>\
-            </div>\
-            </div>'
-        }
+        </div>\
+        </div>'
         display.innerHTML += cell
     }
 }
@@ -80,31 +64,15 @@ function displayPriorityTasks(tasks) {
     for (let i = 0; i < tasks.length; i++) {
         var task_name = tasks[i].task_name;
         var ecd = tasks[i].expected_completion_date;
-        var subtasks = tasks[i].Subtasks
-
-        if (subtasks.length < 1) {
-            cell = '\
-            <div class="col mb-4">\
-            <div class="card" href="#" data-toggle="modal" data-target="#showProject">\
-              <div class="card-body">\
-                <div class="card-title">' + task_name + '</div>\
-                <p class="card-text wrap-it">Complete by: ' + ecd + '</p>\
-              </div>\
+        cell = '\
+        <div class="col mb-4">\
+        <div class="card" href="#" data-toggle="modal" data-target="#showProject">\
+            <div class="card-body">\
+            <div class="card-title">' + task_name + '</div>\
+            <p class="card-text wrap-it">Complete by: ' + ecd + '</p>\
             </div>\
-            </div>'
-        }
-        else {
-            cell = '\
-            <div class="col mb-4">\
-            <div class="card" href="#" data-toggle="modal" data-target="#showProject">\
-              <div class="card-body">\
-                <div class="card-title">' + task_name + '</div>\
-                <p class="card-text wrap-it">Complete by: ' + ecd + '</p>\
-                <p class="card-text wrap-it">Subtasks: ' + subtasks + '</p>\
-              </div>\
-            </div>\
-            </div>'
-        }
+        </div>\
+        </div>'
         display.innerHTML += cell
     }
 }
