@@ -139,9 +139,14 @@
               <span class="details">Collaborators</span>
             </div>
             <div class="row">
-              <input list="users" name="users">
+              <input list="users" name="users" id="createCollaborator">
               <datalist id="users">
               </datalist>
+              <button class="collaborator-add-button" onclick="addCollaborator()">Add</button>
+              <button class="collaborator-add-button" onclick="clearCollaborator()">Clear</button>
+            </div>
+            <div class="row">
+              <div id="addedUsers"></div>
             </div>
           </div>
         </div>

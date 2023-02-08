@@ -32,6 +32,22 @@ function createProject() {
     request.send(JSON.stringify(jsonData))
 }
 
+function addCollaborator() {
+    var collaborator = document.getElementById("createCollaborator").value
+    console.log(collaborator)
+    var table = document.getElementById("addedUsers")
+    table.innerHTML += '\
+    <div class="row">\
+    <div class="details" style="margin-left: 16px;">' + collaborator + '</div>\
+    </div>\
+    '
+}
+
+function clearCollaborator() {
+    var table = document.getElementById("addedUsers")
+    table.innerHTML = ''
+}
+
 function getUserProjects() {
     var account_details = JSON.parse(sessionStorage.getItem("account_details"));
     var username = account_details.username

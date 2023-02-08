@@ -149,3 +149,9 @@ hr.new5 {
     border: 2px solid red; 
     height: 1000px;
 }
+.collaborator-add-button {
+    height: 35px;
+    width: 60px;
+    margin-left: 5px;
+    border-radius: 5px;
+}
