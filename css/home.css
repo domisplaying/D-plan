@@ -103,13 +103,11 @@ hr.new5 {
     height: auto;
     width: auto;
     min-width: 101%;
-    min-height: 500%; 
-    /*
-    min-height: 100%;
-    overflow-y: scroll;
-    overflow-x: scroll;
-    */
-    
+    min-height: 100%;     
+}
+.modal-body-screen {
+    max-height: calc(100vh - 143px);
+    overflow-y: auto; 
 }
 .modal-projectName {
     color: black;
