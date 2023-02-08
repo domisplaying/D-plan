@@ -104,9 +104,9 @@
         </div>
       </div>
       <div class="modal-footer">
-        <button type="button" class="btn btn-danger" onclick="logout();">Logout</button>
-        <button type="button" class="btn btn-warning" onclick="updateProfile();">Edit Account</button>
-        <button type="myButton" class="btn btn-danger" onclick="deleteProfile();">Delete Account</button>
+        <button type="button" class="profile-logout" onclick="logout();">Logout</button>
+        <button type="button" class="profile-edit" onclick="updateProfile();">Edit Account</button>
+        <button type="myButton" class="profile-delete" onclick="deleteProfile();">Delete Account</button>
       </div>
     </div>
   </div>
@@ -143,7 +143,7 @@
               <datalist id="users">
               </datalist>
               <button class="collaborator-add-button" onclick="addCollaborator()">Add</button>
-              <button class="collaborator-add-button" onclick="clearCollaborator()">Clear</button>
+              <button class="collaborator-clear-button" onclick="clearCollaborator()">Clear</button>
             </div>
             <div class="row">
               <div id="addedUsers"></div>
@@ -179,7 +179,7 @@
 </div>
 
 <!--show project-->
-<div class="modal" id="showProject" tabindex="-1" role="dialog">
+<div class="modal fade" id="showProject" tabindex="-1" role="dialog">
   <div class="modal-dialog-scrollable dialogueFullscreen" role="document">
     <div class="modal-content">
       <div class="modal-header" id="showProjectHeader">
@@ -189,12 +189,8 @@
           <div class="addButton" href="#" data-toggle="modal" data-target="#createProject">
             <div>Add task</div>
           </div>
-          <img src="/images/edit-image-icon.jpg"
-            style="height: 50px; width: 50px; margin-right: 10px; position: absolute; right: 70px;" href="#"
-            data-toggle="modal" data-target="#editProject">
-          <img src="/images/delete-icon.jpg"
-            style="height: 50px; width: 50px; margin-right: 10px; position: absolute; right: 10px;" href="#"
-            data-toggle="modal" data-target="#deleteProject">
+          <img src="/images/edit.png" class="image-edit" data-toggle="modal" data-target="#editProject">
+          <img src="/images/delete-icon.jpg" class="image-delete" data-toggle="modal" data-target="#deleteProject">
         </div>
         <div class="container-fluid-tasks" id="projectCollaborators" class="row row-cols-1 row-cols-md-3">
         </div>

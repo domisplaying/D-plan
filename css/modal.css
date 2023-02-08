@@ -1,3 +1,30 @@
+.modal-header {
+    background-color: #161d29;
+    border-bottom: 0 none;
+}
+.modal-body {
+    background-color: #161d29;
+}
+.modal-body-screen {
+    max-height: calc(100vh - 143px);
+    overflow-y: auto; 
+    background-color: #161d29;
+}
+.modal-footer {
+    background-color: #161d29;
+    border-top: 0 none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.modal-projectName {
+    color: white;
+    font-size: 35px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
 .modal-input-box {
     margin-bottom: 20px;
     display: flex;
@@ -5,16 +32,18 @@
     justify-content: center;
 }
 .modal-input-box .details {
+    color: white;
     margin-bottom: 2px;
-    font-size: 15px;
-    font-weight: 700;
+    font-size: 25px;
+    font-weight: 500;
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
 }
 .modal-title {
-    font-size: 25px;
-    font-weight: 700;
+    color: white;
+    font-size: 35px;
+    font-weight: 600;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -27,8 +56,127 @@
     margin-top: 15px;
     font-size: 15px;
 }
-.modal-footer {
+/* Add button to add tasks */
+.addButton {
+    border-radius: 20px;
+    color: white;
+    border: 3px solid lightgreen;
+    padding: 10px;
+    width: 200px;
     display: flex;
     align-items: center;
     justify-content: center;
+    margin-top: 5px;
+    font-size: 25px;
+    font-weight: 600;
+}
+.addButton:hover {
+    background-color: lightgreen;
+    cursor: pointer;
+    color: white;
+}
+input {
+    border: 2px solid #5D3FD3;
+    background-color: #161d29;
+    color: white;
+}
+textarea {
+    border: 2px solid #5D3FD3;
+    background-color: #161d29;
+    color: white;
+}
+.profile-logout {
+    width: 80px;
+    height: 40px;
+    border: 2px solid #5D3FD3;
+    background-color: #161d29;
+    color: white;
+}
+.profile-edit {
+    width: 120px;
+    height: 40px;
+    border: 2px solid orange;
+    background-color: #161d29;
+    color: white;
+}
+.profile-delete {
+    width: 140px;
+    height: 40px;
+    border: 2px solid red;
+    background-color: #161d29;
+    color: white;
+}
+.image-edit {
+    height: 50px; 
+    width: 50px; 
+    margin-right: 10px; 
+    position: absolute; 
+    right: 70px;
+}
+.image-edit:hover {
+    cursor: pointer;
+}
+.image-delete {
+    height: 50px; 
+    width: 50px; 
+    margin-right: 10px; 
+    position: absolute; 
+    right: 10px;
+}
+.image-delete:hover {
+    cursor: pointer;
+}
+.task-edit {
+    height: 40px; 
+    width: 40px; 
+    margin-right: 10px; 
+    right: 70px;
+}
+.task-edit:hover {
+    cursor: pointer;
+}
+.task-delete {
+    height: 40px; 
+    width: 40px; 
+    margin-right: 10px; 
+    right: 10px;
+}
+.task-delete:hover {
+    cursor: pointer;
+}
+.completeButton {
+    border-radius: 20px;
+    border-color: lightgreen;
+    background-color: #161d29;
+    color: white;
+    margin-right: 10px;
+}
+.completeButton:hover {
+    background-color: lightgreen;
+    cursor: pointer;
+    color: white;
+}
+.collaborator-add-button {
+    border-radius: 20px;
+    border-color: lightgreen;
+    background-color: #161d29;
+    color: white;
+    margin-left: 10px;
+}
+.collaborator-add-button:hover {
+    background-color: lightgreen;
+    cursor: pointer;
+    color: white;
+}
+.collaborator-clear-button {
+    border-radius: 20px;
+    border-color: red;
+    background-color: #161d29;
+    color: white;
+    margin-left: 10px;
+}
+.collaborator-clear-button:hover {
+    background-color: red;
+    cursor: pointer;
+    color: white;
 }

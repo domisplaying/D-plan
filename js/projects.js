@@ -83,10 +83,16 @@ function displayProjects(projects) {
     com.innerHTML = "";
     for (let i = 0; i < projects.length; i++) {
         var project_name = projects[i].project_name;
+        var project_owner = projects[i].project_owner;
+        var collaborators = projects[i].collaborators;
         var description = projects[i].description;
         var expected_completion_date = projects[i].expected_completion_date;
         var completion_date = projects[i].completion_date;
         var completed = projects[i].completed;
+
+        if (projects[i].collaborators.length < 1) {
+            collaborators = "Nil"
+        }
 
         if (!completed) {
             var cell1 = '\
@@ -95,10 +101,12 @@ function displayProjects(projects) {
               <div class="card-body">\
                 <div class="card-title">' + project_name + '</div>\
                 <p class="card-text wrap-it">Description: ' + description + '</p>\
-                <p class="card-text wrap-it">Completed percent: </p>\
+                <p class="card-text wrap-it">Created by: ' + project_owner + '</p>\
+                <p class="card-text wrap-it">Collaborators: ' + collaborators + '</p>\
+                <p class="card-text wrap-it">Status: Incomplete</p>\
                 <p class="card-text wrap-it">Complete by: ' + expected_completion_date + '</p>\
                 <div style="text-align:center">\
-                    <button type="button" class="myButton" onclick="displaySelectedProject(\'' + i + '\');">Open</button>\
+                    <button class="completeButton">Mark as complete</button>\
                 </div>\
               </div>\
               </div>\
@@ -112,10 +120,10 @@ function displayProjects(projects) {
               <div class="card-body">\
                 <div class="card-title">' + project_name + '</div>\
                 <p class="card-text wrap-it">Description: ' + description + '</p>\
+                <p class="card-text wrap-it">Created by: ' + project_owner + '</p>\
+                <p class="card-text wrap-it">Collaborators: ' + collaborators + '</p>\
+                <p class="card-text wrap-it">Status: Complete</p>\
                 <p class="card-text wrap-it">Completed on: ' + completion_date + '</p>\
-                <div style="text-align:center">\
-                    <button class="myButton" onclick="displaySelectedProject(\'' + i + '\');">Open</button>\
-                </div>\
               </div>\
             </div>\
             </div>'
@@ -130,8 +138,7 @@ function showProjectDetails(i) {
 
     document.getElementById("showProjectHeader").innerHTML = '<div class="modal-projectName w-100">' + selectedProject.project_name + '</div>\
     <button type="button" class="close" data-dismiss="modal" aria-label="Close">\
-      <span aria-hidden="true">&times;</span>\
-    </button>'
+    <span aria-hidden="true">&times;</span>'
 
     //show collaborators
     var table = document.getElementById("projectCollaborators")
