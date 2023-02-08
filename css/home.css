@@ -19,6 +19,9 @@ h1 {
     text-align: center;
     color: #4867c7;
 }
+h4 {
+    color: white;
+}
 .createButton {
     border-radius: 20px;
     color: white;

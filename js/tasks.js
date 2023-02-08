@@ -1,82 +1,3 @@
-function getUserTasks() {
-    var account_details = JSON.parse(sessionStorage.getItem("account_details"));
-    var response = '';
-    var request = new XMLHttpRequest();
-    request.open("GET", url + "user_tasks/" + account_details.username, true);
-    request.onload = function () {
-        response = JSON.parse(request.responseText);
-        if (response.Count > 0 || response.length > 0) {
-            if (response.Count > 0) {
-                projectTasks = response.Items
-                displayUserTasks(response.Items);
-            }
-            else {
-                console.log("error")
-            }
-        }
-        else {
-            console.log("error")
-        }
-    }
-    request.send();
-}
-
-function displayUserTasks(tasks) {
-    var display = document.getElementById("myTasksDisplay");
-    display.innerHTML = '';
-    for (let i = 0; i < tasks.length; i++) {
-        var task_name = tasks[i].task_name;
-        var ecd = tasks[i].expected_completion_date;
-        cell = '\
-        <div class="col mb-4">\
-        <div class="card" href="#" data-toggle="modal" data-target="#showProject">\
-            <div class="card-body">\
-            <div class="card-title">' + task_name + '</div>\
-            <p class="card-text wrap-it">Complete by: ' + ecd + '</p>\
-            </div>\
-        </div>\
-        </div>'
-        display.innerHTML += cell
-    }
-}
-
-function getPriorityTasks() {
-    var account_details = JSON.parse(sessionStorage.getItem("account_details"));
-    var response = '';
-    var request = new XMLHttpRequest();
-    request.open("GET", url + "priority_tasks/" + account_details.username, true);
-    request.onload = function () {
-        response = JSON.parse(request.responseText);
-        console.log(response)
-        if (response.length > 0) {
-            displayPriorityTasks(response);
-        }
-        else {
-            console.error("error")
-        }
-    }
-    request.send();
-}
-
-function displayPriorityTasks(tasks) {
-    var display = document.getElementById("priorityTasksDisplay");
-    display.innerHTML = '';
-    for (let i = 0; i < tasks.length; i++) {
-        var task_name = tasks[i].task_name;
-        var ecd = tasks[i].expected_completion_date;
-        cell = '\
-        <div class="col mb-4">\
-        <div class="card" href="#" data-toggle="modal" data-target="#showProject">\
-            <div class="card-body">\
-            <div class="card-title">' + task_name + '</div>\
-            <p class="card-text wrap-it">Complete by: ' + ecd + '</p>\
-            </div>\
-        </div>\
-        </div>'
-        display.innerHTML += cell
-    }
-}
-
 function getProjectTasks(id) {
     var response = '';
     var request = new XMLHttpRequest();
@@ -164,4 +85,37 @@ function displayTasks(tasks) {
             table2.innerHTML += cell2;
         }
     }
+}
+
+function addTask() {
+
+    var response = '';
+
+    var jsonData = new Object();
+    jsonData.task_name = document.getElementById("addTaskName").value;
+    var [year, month, day] = document.getElementById("addTaskECD").value.split('-');
+    var date = `${day}/${month}/${year}`;
+    jsonData.expected_completion_date = date;
+    jsonData.project_id = selectedProject.id;
+    jsonData.completion_date = ""; 
+    jsonData.completed = false;
+    jsonData.assigned = document.getElementById("addAssigned").value; //error
+
+    var request = new XMLHttpRequest();
+    request.open("POST", url + "tasks", true);
+    request.onload = function () {
+        response = JSON.parse(request.responseText);
+        console.log(response)
+        console.log(response.message);
+        console.log(typeof (response.message));
+        if (response.message == "Task added successfully") {
+            $('#taskProject').modal('hide');
+            $("#taskProject").trigger("reset");
+            window.location = "home.html"
+        }
+        else {
+            alert("Error. Task was not added");
+        }
+    }
+    request.send(JSON.stringify(jsonData))
 }

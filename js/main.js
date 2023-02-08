@@ -27,9 +27,6 @@ function setNavBar() {
         <li class="nav-item">\
         <a class="nav-link" href="home.html" style="font-size:25px">Projects</a>\
       </li>\
-      <li class="nav-item">\
-        <a class="nav-link" href="tasks.html" style="font-size:25px">Tasks</a>\
-      </li>\
       </ul>\
       <a class="nav-link" href="#" data-toggle="modal" data-target="#profile" style="font-size:25px">' + account_details.username + '</a>\
     </div>\

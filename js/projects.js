@@ -7,7 +7,9 @@ function createProject() {
     var jsonData = new Object();
     jsonData.project_owner = username;
     jsonData.project_name = document.getElementById("createProjectName").value;
-    jsonData.expected_completion_date = document.getElementById("createProjectECD").value;
+    var [year, month, day] = document.getElementById("createProjectECD").value.split('-');
+    var date = `${day}/${month}/${year}`;
+    jsonData.expected_completion_date = date;
     jsonData.description = document.getElementById("createProjectDescription").value;
     jsonData.completion_date = "";
     jsonData.completed = false;
