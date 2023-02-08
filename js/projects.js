@@ -11,7 +11,7 @@ function createProject() {
     jsonData.description = document.getElementById("createProjectDescription").value;
     jsonData.completion_date = "";
     jsonData.completed = false;
-    jsonData.collaborators = [];
+    jsonData.collaborators = createProjectCollaborators;
 
     var request = new XMLHttpRequest();
     request.open("POST", url + "projects", true);
@@ -41,11 +41,13 @@ function addCollaborator() {
     <div class="details" style="margin-left: 16px;">' + collaborator + '</div>\
     </div>\
     '
+    createProjectCollaborators.push(collaborator)
 }
 
 function clearCollaborator() {
     var table = document.getElementById("addedUsers")
     table.innerHTML = ''
+    createProjectCollaborators = [];
 }
 
 function getUserProjects() {
