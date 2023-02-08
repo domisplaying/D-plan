@@ -61,13 +61,8 @@ function getUserProjects() {
     request.onload = function () {
         response = JSON.parse(request.responseText);
         if (response.Count > 0 || response.length > 0) {
-            if (response.Count > 0) {
-                myProjects = response.Items;
-                displayProjects(response.Items);
-            }
-            else {
-                console.log("error");
-            }
+            myProjects = response;
+            displayProjects(response);
         }
         else {
             console.log("error");
@@ -116,7 +111,7 @@ function displayProjects(projects) {
         else {
             var cell2 = '\
             <div class="col mb-4">\
-            <div class="card" href="#" data-toggle="modal" data-target="#showProject">\
+            <div class="card" href="#" data-toggle="modal" data-target="#showProject" onClick="showProjectDetails(\'' + i + '\')">\
               <div class="card-body">\
                 <div class="card-title">' + project_name + '</div>\
                 <p class="card-text wrap-it">Description: ' + description + '</p>\
