@@ -2,6 +2,7 @@ function getProjectTasks(id) {
     var response = '';
     var request = new XMLHttpRequest();
     request.open("GET", url + "tasks/" + id, true);
+    request.setRequestHeader("Authorization", authorizationPassword);
     request.onload = function () {
         response = JSON.parse(request.responseText);
         if (response.Count > 0 || response.length > 0) {
@@ -103,6 +104,7 @@ function addTask() {
 
     var request = new XMLHttpRequest();
     request.open("POST", url + "tasks", true);
+    request.setRequestHeader("Authorization", authorizationPassword);
     request.onload = function () {
         response = JSON.parse(request.responseText);
         console.log(response)
@@ -153,7 +155,7 @@ function editTask() {
     var request = new XMLHttpRequest();
 
     request.open("PUT", url + "tasks", true)
-
+    request.setRequestHeader("Authorization", authorizationPassword);
     request.onload = function () {
         response = JSON.parse(request.responseText);
         console.log(jsonData)
@@ -196,7 +198,7 @@ function completedTask(i) {
     var request = new XMLHttpRequest();
 
     request.open("PUT", url + "tasks", true)
-
+    request.setRequestHeader("Authorization", authorizationPassword);
     request.onload = function () {
         response = JSON.parse(request.responseText);
         console.log(jsonData)
@@ -220,7 +222,7 @@ function deleteTask() {
     var response = '';
     var request = new XMLHttpRequest();
     request.open("DELETE", url + "tasks/" + id, true);
-
+    request.setRequestHeader("Authorization", authorizationPassword);
     request.onload = function () {
         response = JSON.parse(request.responseText);
         if (response.message == "Task has been deleted successfully!") {

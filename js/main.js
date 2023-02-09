@@ -1,4 +1,5 @@
 const url = "https://hpkd7itphd.execute-api.us-east-1.amazonaws.com/"
+const authorizationPassword = "123"
 
 var myProjects = [];
 var projectTasks = [];

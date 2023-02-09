@@ -17,6 +17,7 @@ function createProject() {
 
     var request = new XMLHttpRequest();
     request.open("POST", url + "projects", true);
+    request.setRequestHeader("Authorization", authorizationPassword);
     request.onload = function () {
         response = JSON.parse(request.responseText);
         console.log(response)
@@ -60,6 +61,7 @@ function getUserProjects() {
 
     var request = new XMLHttpRequest();
     request.open("GET", url + "projects/" + username, true);
+    request.setRequestHeader("Authorization", authorizationPassword);
     request.onload = function () {
         response = JSON.parse(request.responseText);
         if (response.Count > 0 || response.length > 0) {
@@ -200,7 +202,7 @@ function updateProject() {
     var request = new XMLHttpRequest();
 
     request.open("PUT", url + "projects", true)
-
+    request.setRequestHeader("Authorization", authorizationPassword);
     request.onload = function () {
         response = JSON.parse(request.responseText);
         console.log(jsonData)
@@ -245,7 +247,7 @@ function completedProject() {
     var request = new XMLHttpRequest();
 
     request.open("PUT", url + "projects", true)
-
+    request.setRequestHeader("Authorization", authorizationPassword);
     request.onload = function () {
         response = JSON.parse(request.responseText);
         if (response.message == "Project has been updated successfully") {
@@ -264,7 +266,7 @@ function deleteProject() {
     var response = '';
     var request = new XMLHttpRequest();
     request.open("DELETE", url + "projects/" + selectedProject.id, true);
-
+    request.setRequestHeader("Authorization", authorizationPassword);
     request.onload = function () {
         response = JSON.parse(request.responseText);
         if (response.message == "Project has been deleted successfully!") {

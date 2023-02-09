@@ -17,6 +17,7 @@ function registerUser() {
 
     var request = new XMLHttpRequest();
     request.open("POST", url + "accounts", true);
+    request.setRequestHeader("Authorization", authorizationPassword);
     request.onload = function () {
         response = JSON.parse(request.responseText);
         if (response.message == "Account registered successfully") {
@@ -44,6 +45,7 @@ function loginUser() {
 
     var request = new XMLHttpRequest();
     request.open("POST", url + "login", true);
+    request.setRequestHeader("Authorization", authorizationPassword);
     request.onload = function () {
         response = JSON.parse(request.responseText);
         if (response.Count == 1 || response.length == 1) {
@@ -74,6 +76,7 @@ function resetPassword() {
 
     var request = new XMLHttpRequest();
     request.open("POST", url + "reset", true);
+    request.setRequestHeader("Authorization", authorizationPassword);
     request.onload = function () {
         response = JSON.parse(request.responseText);
         if (response.message == "Password has been resetted successfully") {
@@ -94,6 +97,7 @@ function getAllUsers() {
 
     var request = new XMLHttpRequest();
     request.open("GET", url + "accounts", true);
+    request.setRequestHeader("Authorization", authorizationPassword);
     request.onload = function () {
         response = JSON.parse(request.responseText);
         if (response.Count > 1 || response.length > 1) {
@@ -141,7 +145,7 @@ function updateProfile() {
     var request = new XMLHttpRequest();
 
     request.open("PUT", url + "accounts", true)
-
+    request.setRequestHeader("Authorization", authorizationPassword);
     request.onload = function() {
         response = JSON.parse(request.responseText); 
         if (response.message == "User has been updated successfully") {
@@ -162,7 +166,7 @@ function deleteProfile() {
 
     var request = new XMLHttpRequest();
     request.open("DELETE", url + "accounts/" +  username, true);
-
+    request.setRequestHeader("Authorization", authorizationPassword);
     request.onload = function() {
         response = JSON.parse(request.responseText); 
         if (response.message == "User has been deleted successfully!") {
