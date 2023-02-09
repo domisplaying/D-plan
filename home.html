@@ -324,3 +324,54 @@
     </div>
   </div>
 </div>
+
+<!--edit task-->
+<div class="modal fade" id="editTask" tabindex="-1" role="dialog">
+  <div class="modal-dialog modal-dialog-scrollable" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <div class="modal-title">Edit Task</div>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-input-box">
+          <div class="col">
+            <div class="row">
+              <span class="details">Task Name</span>
+            </div>
+            <div class="row">
+              <input type="text" id="editTaskName" placeholder="Task name..." size="50">
+            </div>
+          </div>
+        </div>
+        <div class="modal-input-box">
+          <div class="col">
+            <div class="row">
+              <span class="details">Assigned</span>
+            </div>
+            <div class="row">
+              <input list="users" name="users" id="editAssigned">
+              <datalist id="users">
+              </datalist>
+            </div>
+          </div>
+        </div>
+        <div class="modal-input-box">
+          <div class="col">
+            <div class="row">
+              <span class="details">Expected Completion Date</span>
+            </div>
+            <div class="row">
+              <input type="date" id="editTaskECD">
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="myButton" class="btn btn-success" onclick="editTask()">Edit</button>
+      </div>
+    </div>
+  </div>
+</div>

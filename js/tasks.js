@@ -35,7 +35,7 @@ function displayTasks(tasks) {
                 <p class="card-text wrap-it">Complete by: ' + tasks[i].expected_completion_date + '</p>\
                 <p class="card-text wrap-it">Completed on: ' + tasks[i].completion_date + '</p>\
                 <div class="row justify-content-center">\
-                    <img src="/images/edit.png" class="task-edit" data-toggle="modal" data-target="#editTask">\
+                    <img src="/images/edit.png" class="task-edit" data-toggle="modal" data-target="#editTask" onClick="showTaskDetails(\'' + i + '\')">\
                     <img src="/images/delete-icon.jpg" class="task-delete" data-toggle="modal" data-target="#deleteTask">\
                 </div>\
               </div>\
@@ -56,7 +56,7 @@ function displayTasks(tasks) {
                     <p class="card-text wrap-it">Completed on: --</p>\
                     <div class="row justify-content-center">\
                         <button class="completeButton">Mark as complete</button>\
-                        <img src="/images/edit.png" class="task-edit" data-toggle="modal" data-target="#editTask">\
+                        <img src="/images/edit.png" class="task-edit" data-toggle="modal" data-target="#editTask" onClick="showTaskDetails(\'' + i + '\')">\
                         <img src="/images/delete-icon.jpg" class="task-delete" data-toggle="modal" data-target="#deleteTask">\
                     </div>\
                   </div>\
@@ -76,7 +76,7 @@ function displayTasks(tasks) {
                 <p class="card-text wrap-it">Completed on: --</p>\
                 <div class="row justify-content-center">\
                     <button class="completeButton">Mark as complete</button>\
-                    <img src="/images/edit.png" class="task-edit" data-toggle="modal" data-target="#editTask">\
+                    <img src="/images/edit.png" class="task-edit" data-toggle="modal" data-target="#editTask" onClick="showTaskDetails(\'' + i + '\')">\
                     <img src="/images/delete-icon.jpg" class="task-delete" data-toggle="modal" data-target="#deleteTask">\
                 </div>\
               </div>\
@@ -118,4 +118,53 @@ function addTask() {
         }
     }
     request.send(JSON.stringify(jsonData))
+}
+
+//show details in edit modal
+function showTaskDetails(i) {
+    selectedTask = projectTasks[i];
+    console.log(selectedTask);
+    document.getElementById("editTaskName").value = selectedTask.task_name;
+    document.getElementById("editAssigned").value = selectedTask.assigned;
+    var [day, month, year] = selectedTask.expected_completion_date.split('/');
+    var date = `${year}-${month}-${day}`;
+    console.log(date)
+    document.getElementById("editTaskECD").value = date;
+}
+
+function editTask() {
+    var response = "";
+
+    var jsonData = new Object();
+    jsonData.id = selectedTask.id;
+    jsonData.task_name = document.getElementById("editTaskName").value;
+    jsonData.project_id = selectedTask.project_id;
+    jsonData.assigned = document.getElementById("editAssigned").value;
+    jsonData.completed = selectedTask.completed;
+    jsonData.completion_date = selectedTask.completion_date;
+    var [year, month, day] = document.getElementById("editTaskECD").value.split('-');
+    var date = `${day}/${month}/${year}`;
+    jsonData.expected_completion_date = date;
+
+    if (jsonData.task_name == "" || jsonData.expected_completion_date == '') {
+        alert("Task name and expected completion date is required!"); return;
+    }
+
+    var request = new XMLHttpRequest();
+
+    request.open("PUT", url + "tasks", true)
+
+    request.onload = function () {
+        response = JSON.parse(request.responseText);
+        console.log(jsonData)
+        console.log(response.message);
+        if (response.message == "Task has been updated successfully") {
+            window.location = "home.html"
+        } else {
+            alert('Unable to update Task.');
+        }
+    };
+
+    request.send(JSON.stringify(jsonData));
+
 }
