@@ -36,7 +36,7 @@ function displayTasks(tasks) {
                 <p class="card-text wrap-it">Completed on: ' + tasks[i].completion_date + '</p>\
                 <div class="row justify-content-center">\
                     <img src="/images/edit.png" class="task-edit" data-toggle="modal" data-target="#editTask" onClick="showTaskDetails(\'' + i + '\')">\
-                    <img src="/images/delete-icon.jpg" class="task-delete" data-toggle="modal" data-target="#deleteTask">\
+                    <img src="/images/delete-icon.jpg" class="task-delete" data-toggle="modal" data-target="#deleteTask" onClick="selectedDeleteTask(\'' + i + '\')">\
                 </div>\
               </div>\
             </div>\
@@ -77,7 +77,7 @@ function displayTasks(tasks) {
                 <div class="row justify-content-center">\
                     <button class="completeButton">Mark as complete</button>\
                     <img src="/images/edit.png" class="task-edit" data-toggle="modal" data-target="#editTask" onClick="showTaskDetails(\'' + i + '\')">\
-                    <img src="/images/delete-icon.jpg" class="task-delete" data-toggle="modal" data-target="#deleteTask">\
+                    <img src="/images/delete-icon.jpg" class="task-delete" data-toggle="modal" data-target="#deleteTask" onClick="selectedDeleteTask(\'' + i + '\')">\
                 </div>\
               </div>\
             </div>\
