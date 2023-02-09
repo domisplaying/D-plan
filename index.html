@@ -115,7 +115,7 @@
               <input type="password" id="loginPassword" placeholder="Enter your password" size="50">
             </div>
             <div class="row links">
-              <a class="nav-link" href="#" data-toggle="modal" data-target="#loginForm">Forget Password?</a>
+              <a class="nav-link" href="#" data-dismiss="modal" data-toggle="modal" data-target="#resetPasswordForm">Forget Password?</a>
             </div>
             <div class="row links">
               <a class="nav-link" href="#" data-dismiss="modal" data-toggle="modal" data-target="#registerForm">Don't
@@ -152,21 +152,49 @@
   </div>
 </div>
 
-<!--Login Success-->
-<div class="modal fade" id="loginSuccess" tabindex="-1" role="dialog">
+<!--Reset Password form-->
+<div class="modal fade" id="resetPasswordForm" tabindex="-1" role="dialog">
   <div class="modal-dialog modal-dialog-scrollable" role="document">
     <div class="modal-content">
       <div class="modal-header">
         <button type="button" class="close" data-dismiss="modal" aria-label="Close">
           <span aria-hidden="true">&times;</span>
         </button>
-        <div class="modal-title">Success!</div>
+        <div class="modal-title">Reset Password</div>
       </div>
       <div class="modal-body">
-        <h4>You have successfully login</h4>
+        <div class="modal-input-box">
+          <div class="col">
+            <div class="row">
+              <span class="details">Username</span>
+            </div>
+            <div class="row">
+              <input type="text" id="resetUsername" placeholder="Enter your username" size="50">
+            </div>
+          </div>
+        </div>
+        <div class="modal-input-box">
+          <div class="col">
+            <div class="row">
+              <span class="details">Email</span>
+            </div>
+            <div class="row">
+              <input type="email" id="resetEmail" placeholder="Enter your email address" size="50">
+            </div>
+            <div class="row links">
+              <a class="nav-link" href="#" data-dismiss="modal" data-toggle="modal" data-target="#loginForm">Already
+                have an account? Login here</a>
+            </div>
+            <div class="row links">
+              <a class="nav-link" href="#" data-dismiss="modal" data-toggle="modal" data-target="#registerForm">Don't
+                have an account? Register here</a>
+            </div>
+          </div>
+        </div>
       </div>
       <div class="modal-footer">
-        <a href="home.html">Click here to go to the main page!</a>
+        <button type="button" class="btn btn-danger" data-dismiss="modal">Cancel</button>
+        <button type="myButton" class="btn btn-success" onclick="resetPassword()">Send new password to my email</button>
       </div>
     </div>
   </div>

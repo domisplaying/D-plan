@@ -61,6 +61,30 @@ function loginUser() {
     request.send(JSON.stringify(jsonData))
 }
 
+function resetPassword() {
+    var response = '';
+
+    var jsonData = new Object();
+    jsonData.username = document.getElementById("resetUsername").value;
+    jsonData.email = document.getElementById("resetEmail").value;
+
+    if (jsonData.username == '' || jsonData.email == '') {
+        alert("Fill in all the fields"); return;
+    }
+
+    var request = new XMLHttpRequest();
+    request.open("POST", url + "reset", true);
+    request.onload = function () {
+        response = JSON.parse(request.responseText);
+        if (response.message == "Password has been resetted successfully") {
+            window.location = "index.html"
+        } else {
+            alert('Error. Invalid username or email');
+        }
+    }
+    request.send(JSON.stringify(jsonData))
+}
+
 function getAllUsers() {
     //display all users when a project is being created (when creating a project, list the possible collaborators)
     var account_details = JSON.parse(sessionStorage.getItem("account_details"));
