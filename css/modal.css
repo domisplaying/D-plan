@@ -92,6 +92,11 @@ textarea {
     background-color: #161d29;
     color: white;
 }
+.profile-logout:hover {
+    background-color: #5D3FD3;
+    cursor: pointer;
+    color: white;
+}
 .profile-edit {
     width: 120px;
     height: 40px;
@@ -99,11 +104,21 @@ textarea {
     background-color: #161d29;
     color: white;
 }
+.profile-edit:hover {
+    background-color: orange;
+    cursor: pointer;
+    color: white;
+}
 .profile-delete {
     width: 140px;
     height: 40px;
     border: 2px solid red;
     background-color: #161d29;
+    color: white;
+}
+.profile-delete:hover {
+    background-color: red;
+    cursor: pointer;
     color: white;
 }
 .image-edit {
