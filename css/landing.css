@@ -4,7 +4,9 @@
     background-repeat: no-repeat;
     background-size: cover;
 }
-
+h4 {
+    color: white;
+}
 .container-fluid {
     padding: 30px; 
 }
