@@ -1,5 +1,5 @@
 .landing {
-    background-image: url('../images/landing_page.png');
+    background-image: url('../images/background.jpg');
     background-position: center;
     background-repeat: no-repeat;
     background-size: cover;
@@ -8,30 +8,31 @@
 .container-fluid {
     padding: 30px; 
 }
-.container-fluid .title {
-    color: white;
-    margin-top: 1%;
-    margin-left: 10%;
-    font-size: 25px;
-    font-weight: 700;
-}
 .text {
-    color: white;
+    color: #5D3FD3;
     display: flex;
     align-items: center;
     justify-content: center;
-    margin-top: 14%;
+    margin-top: 1%;
     font-size: 50px;
-    font-weight: 700;
+    font-weight: 500;
 }
 .center-button {
+    border: 2px solid #5D3FD3;
+    border-radius: 20px;
+    background-color: black;
     position: absolute;
     font-size: 35px;
-    height: 50px;
+    height: 70px;
+    width: 200px;
     margin-top: 80px;
-    background-color: #005477;
     color: white;
     left: 50%;
     -ms-transform: translate(-50%, -50%);
      transform: translate(-50%, -50%);
+}
+.center-button:hover {
+    background-color: #5D3FD3;
+    cursor: pointer;
+    color: white;
 }
