@@ -57,7 +57,7 @@ function displayTasks(tasks) {
                     <div class="row justify-content-center">\
                         <button class="completeButton">Mark as complete</button>\
                         <img src="/images/edit.png" class="task-edit" data-toggle="modal" data-target="#editTask" onClick="showTaskDetails(\'' + i + '\')">\
-                        <img src="/images/delete-icon.jpg" class="task-delete" data-toggle="modal" data-target="#deleteTask">\
+                        <img src="/images/delete-icon.jpg" class="task-delete" data-toggle="modal" data-target="#deleteTask" onClick="selectedDeleteTask(\'' + i + '\')">\
                     </div>\
                   </div>\
                 </div>\
@@ -167,4 +167,26 @@ function editTask() {
 
     request.send(JSON.stringify(jsonData));
 
+}
+
+function selectedDeleteTask(i) {
+    selectedDeleteTask = i;
+}
+
+function deleteTask() {
+    var id = projectTasks[selectedDeleteTask].id;
+    var response = '';
+    var request = new XMLHttpRequest();
+    request.open("DELETE", url + "tasks/" + id, true);
+
+    request.onload = function () {
+        response = JSON.parse(request.responseText);
+        if (response.message == "Task has been deleted successfully!") {
+            window.location = "home.html"
+        } else {
+            alert('Error. Unable to delete task.');
+        }
+    }
+
+    request.send();
 }

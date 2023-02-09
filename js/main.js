@@ -3,6 +3,7 @@ const url = "https://hpkd7itphd.execute-api.us-east-1.amazonaws.com/"
 var myProjects = [];
 var projectTasks = [];
 var selectedProject;
+var selectedDeleteTask;
 var createProjectCollaborators = [];
 
 function setNavBar() {

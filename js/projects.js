@@ -219,12 +219,6 @@ function updateProject() {
     request.send(JSON.stringify(jsonData));
 }
 
-//function not in use
-function deleteProjectModal() {
-    document.getElementById("deleteProjectHeader").innerHTML = '<div class="modal-title">' + myProjects[i].project_name + '</div>'
-    document.getElementById("deleteProjectMessage").innerHTML = '<h4>Are you sure that you want to delete ' + myProjects[i].project_name + '</h4>'
-}
-
 function deleteProject() {
     console.log(selectedProject);
 
