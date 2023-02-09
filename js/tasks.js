@@ -55,7 +55,7 @@ function displayTasks(tasks) {
                     <p class="card-text wrap-it">Complete by: ' + tasks[i].expected_completion_date + '</p>\
                     <p class="card-text wrap-it">Completed on: --</p>\
                     <div class="row justify-content-center">\
-                        <button class="completeButton">Mark as complete</button>\
+                        <button class="completeButton" onClick="completedTask(\'' + i + '\')">Mark as complete</button>\
                         <img src="/images/edit.png" class="task-edit" data-toggle="modal" data-target="#editTask" onClick="showTaskDetails(\'' + i + '\')">\
                         <img src="/images/delete-icon.jpg" class="task-delete" data-toggle="modal" data-target="#deleteTask" onClick="selectedDeleteTask(\'' + i + '\')">\
                     </div>\
@@ -75,7 +75,7 @@ function displayTasks(tasks) {
                 <p class="card-text wrap-it">Complete by: ' + tasks[i].expected_completion_date + '</p>\
                 <p class="card-text wrap-it">Completed on: --</p>\
                 <div class="row justify-content-center">\
-                    <button class="completeButton">Mark as complete</button>\
+                    <button class="completeButton" onClick="completedTask(\'' + i + '\')">Mark as complete</button>\
                     <img src="/images/edit.png" class="task-edit" data-toggle="modal" data-target="#editTask" onClick="showTaskDetails(\'' + i + '\')">\
                     <img src="/images/delete-icon.jpg" class="task-delete" data-toggle="modal" data-target="#deleteTask" onClick="selectedDeleteTask(\'' + i + '\')">\
                 </div>\
@@ -167,6 +167,48 @@ function editTask() {
 
     request.send(JSON.stringify(jsonData));
 
+}
+
+function completedTask(i) {
+    selectedTask = projectTasks[i];
+    var response = "";
+
+    var jsonData = new Object();
+    jsonData.id = selectedTask.id;
+    jsonData.task_name = selectedTask.task_name;
+    jsonData.project_id = selectedTask.project_id;
+    jsonData.assigned = selectedTask.assigned;
+
+    jsonData.completed = true;
+    var today = new Date();
+    var yyyy = today.getFullYear();
+    let mm = today.getMonth() + 1;
+    let dd = today.getDate();
+
+    if (dd < 10) dd = '0' + dd;
+    if (mm < 10) mm = '0' + mm;
+
+    var formattedToday = dd + '/' + mm + '/' + yyyy;
+    jsonData.completion_date = formattedToday;
+
+    jsonData.expected_completion_date = selectedTask.expected_completion_date;
+
+    var request = new XMLHttpRequest();
+
+    request.open("PUT", url + "tasks", true)
+
+    request.onload = function () {
+        response = JSON.parse(request.responseText);
+        console.log(jsonData)
+        console.log(response.message);
+        if (response.message == "Task has been updated successfully") {
+            window.location = "home.html"
+        } else {
+            alert('Unable to update Task.');
+        }
+    };
+
+    request.send(JSON.stringify(jsonData));
 }
 
 function selectedDeleteTask(i) {
