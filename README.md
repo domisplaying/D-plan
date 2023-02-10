@@ -28,6 +28,7 @@ Manually change:
 ```
 // The API Gateway Invoke URL
 const url = "";
+
 // The key/password for the lambda authorizer
 const authorizationPassword = ""
 ```
