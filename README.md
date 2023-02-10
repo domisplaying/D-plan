@@ -17,6 +17,7 @@ Project for my CADV (Cloud Application Development) school subject which is abou
   - AWS CloudWatch
   - AWS API Gateway
   - AWS Lambda 
+  - AWS SNS
 
 ## Getting started
 
