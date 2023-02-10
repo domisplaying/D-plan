@@ -24,7 +24,7 @@ Get the [link](https://github.com/domisplaying/D-plan.git) to the project
 
 Import it onto your preferred IDE
 
-Manually change:
+Manually change in main.js file:
 ```
 // The API Gateway Invoke URL
 const url = "";
