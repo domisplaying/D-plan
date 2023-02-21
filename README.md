@@ -2,7 +2,7 @@
 
 D-plan is a web application that allows users to plan and track their progress for individual or group projects
 
-## Motivation
+## Context
 
 Project for my CADV (Cloud Application Development) school subject which is about using of AWS services for making a web application
 
