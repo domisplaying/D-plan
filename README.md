@@ -2,6 +2,8 @@
 
 A cloud-backed project and task planning web application that helps individuals and teams organize projects, assign collaborators, track deadlines, and monitor task completion.
 
+**Live Demo:** [https://d-plan.onrender.com/](https://d-plan.onrender.com/)
+
 > **Interactive Browser Demo Mode:** Because the original university AWS API Gateway / DynamoDB environment is no longer active, `D-plan` ships with an automatic `localStorage` **Demo Mode** (`USE_DEMO_MODE = true` in [`js/main.js`](js/main.js)) so every login, project, collaborator, and task CRUD flow works immediately in any browser.
 
 ## Context
