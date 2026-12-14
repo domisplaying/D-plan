@@ -1,0 +1,5 @@
+services:
+  - type: web
+    name: d-plan
+    runtime: static
+    staticPublishPath: .

@@ -10,6 +10,7 @@
   <link href="css/landing.css" rel="stylesheet">
   <link href="css/modal.css" rel="stylesheet">
   <script src="js/main.js"></script>
+  <script src="js/demo-api.js"></script>
   <script src="js/accounts.js"></script>
 </head>
 
@@ -114,6 +115,9 @@
             <div class="row">
               <input type="password" id="loginPassword" placeholder="Enter your password" size="50">
             </div>
+            <div class="row links" style="margin-top:8px;color:#b8c7e0;font-size:13px;">
+              Demo account: <strong style="margin:0 4px;">demo</strong> / <strong style="margin:0 4px;">demo123</strong>
+            </div>
             <div class="row links">
               <a class="nav-link" href="#" data-dismiss="modal" data-toggle="modal" data-target="#resetPasswordForm">Forget Password?</a>
             </div>
@@ -125,6 +129,7 @@
         </div>
       </div>
       <div class="modal-footer">
+        <button type="button" class="btn btn-info" onclick="fillAndLoginDemo()">Try Demo Account</button>
         <button type="button" class="btn btn-danger" data-dismiss="modal">Cancel</button>
         <button type="myButton" class="btn btn-success" onclick="loginUser()">Login</button>
       </div>
